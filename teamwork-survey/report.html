@@ -1,0 +1,265 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>تقرير تحليل استبيان المشاريع الجماعية وتماسك الفريق</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Noto Naskh Arabic', serif; color: #222; font-size: 11.5pt; line-height: 1.75; margin: 0; background: #fff; }
+h1, h2, h3, .tv, .fn, th { font-family: 'Cairo', sans-serif; }
+h2 { color: #1f6f8b; font-size: 16pt; border-bottom: 2px solid #1f6f8b; padding-bottom: 4px; margin: 22px 0 10px; break-after: avoid; }
+h3 { font-size: 12pt; margin: 0 0 8px; color: #1d2b33; }
+.fn { background: #1f6f8b; color: #fff; border-radius: 4px; padding: 0 8px; font-size: 10pt; margin-left: 6px; }
+p { margin: 6px 0; text-align: justify; }
+.cover { height: 262mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; padding: 10mm 0; }
+.cover .top div { font-family: 'Cairo'; font-weight: 700; color: #1d2b33; font-size: 16pt; line-height: 2; }
+.cover h1 { font-size: 24pt; color: #1f6f8b; margin: 0 0 10px; line-height: 1.5; }
+.cover .subt { font-family: 'Cairo'; font-size: 14pt; color: #555; }
+.cover .band { border-top: 3px solid #e0a43a; border-bottom: 3px solid #e0a43a; padding: 26px 10px; }
+.cover table { margin: 0 auto; font-size: 13pt; border-collapse: collapse; }
+.cover td { padding: 6px 14px; text-align: right; }
+.cover td:first-child { font-family: 'Cairo'; font-weight: 700; color: #1f6f8b; }
+.fig { border: 1px solid #dfe6ea; border-radius: 8px; padding: 12px 14px; margin: 12px 0; break-inside: avoid; }
+.chart { margin: 6px 0 4px; }
+.comment { background: #f4f8fa; border-right: 4px solid #1f6f8b; padding: 8px 12px; border-radius: 4px; text-align: justify; font-size: 11pt; }
+.note { font-size: 9.5pt; color: #666; margin: 2px 0 6px; }
+.hbars { display: flex; flex-direction: column; gap: 5px; }
+.hrow { display: grid; grid-template-columns: 38% 1fr 78px; align-items: center; gap: 8px; font-size: 10.5pt; }
+.hl { line-height: 1.35; }
+.track { background: #eef2f4; height: 18px; border-radius: 3px; overflow: hidden; }
+.bar { background: #9bb7c4; height: 100%; border-radius: 3px; }
+.bar.top { background: #1f6f8b; }
+.hv { font-family: 'Cairo'; font-weight: 700; font-size: 10pt; }
+.hv small { font-weight: 400; color: #666; }
+.vbars { display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; border-bottom: 1px solid #bbb; padding: 0 6px; margin-bottom: 40px; }
+.vcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; max-width: 90px; }
+.vb { width: 70%; background: #9bb7c4; border-radius: 3px 3px 0 0; }
+.vb.top { background: #1f6f8b; }
+.vval { font-family: 'Cairo'; font-weight: 700; font-size: 10pt; text-align: center; line-height: 1.2; margin-bottom: 3px; }
+.vval small { font-weight: 400; color: #666; font-size: 8.5pt; }
+.vlab { position: absolute; bottom: -38px; font-size: 9.5pt; text-align: center; line-height: 1.25; width: 100%; }
+.donutwrap { display: flex; align-items: center; gap: 28px; padding: 4px 10px; }
+.donut { width: 130px; height: 130px; border-radius: 50%; position: relative; flex: none; }
+.hole { position: absolute; inset: 30px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cairo'; font-weight: 700; color: #444; }
+.legend .lg { margin: 3px 0; font-size: 10.5pt; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin: 0 4px 0 6px; vertical-align: middle; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.two .hrow { grid-template-columns: 42% 1fr 70px; }
+.sub { font-family: 'Cairo'; font-weight: 600; font-size: 10.5pt; color: #555; margin-bottom: 4px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 4px 0 10px; }
+.tile { background: #f4f8fa; border-radius: 6px; padding: 6px 8px; text-align: center; }
+.tv { font-size: 15pt; font-weight: 700; color: #1f6f8b; line-height: 1.4; }
+.tl { font-size: 9.5pt; color: #555; line-height: 1.35; }
+.glegend { font-size: 10pt; margin: 4px 0 8px; }
+.gbars { display: flex; align-items: flex-end; justify-content: space-around; height: 175px; border-bottom: 1px solid #bbb; margin-bottom: 40px; padding: 0 6px; }
+.gcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.gpair { display: flex; align-items: flex-end; gap: 3px; }
+.gb { width: 24px; border-radius: 3px 3px 0 0; position: relative; min-height: 1px; }
+.gb span { position: absolute; top: -18px; width: 100%; text-align: center; font-family: 'Cairo'; font-size: 9pt; font-weight: 700; }
+.gb.lib { background: #1f6f8b; } .gb.dig { background: #e0a43a; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 10pt; margin: 8px 0; }
+.tbl th { background: #1f6f8b; color: #fff; font-weight: 600; padding: 5px 6px; }
+.tbl td { border: 1px solid #dfe6ea; padding: 4px 6px; text-align: center; }
+.tbl td.tx { text-align: right; }
+.tbl tr:nth-child(even) td { background: #f7fafb; }
+.tbl tr.tot td { background: #fdf3e1; font-weight: 700; }
+.likert { display: flex; flex-direction: column; gap: 6px; }
+.lrow { display: grid; grid-template-columns: 44% 1fr 40px; gap: 8px; align-items: center; font-size: 10pt; }
+.ll { line-height: 1.35; }
+.lbar { display: flex; height: 20px; border-radius: 3px; overflow: hidden; }
+.seg { display: flex; align-items: center; justify-content: center; font-family: 'Cairo'; font-size: 8.5pt; font-weight: 700; color: #222; }
+.lm { font-family: 'Cairo'; font-weight: 700; color: #1f6f8b; }
+ul, ol { margin: 4px 0; padding-right: 22px; }
+li { margin: 3px 0; text-align: justify; }
+.box { border: 1px solid #e0a43a; background: #fffaf0; border-radius: 8px; padding: 10px 14px; margin: 10px 0; break-inside: avoid; }
+.ltr { direction: ltr; unicode-bidi: embed; font-family: monospace; font-size: 9pt; word-break: break-all; }
+</style></head><body>
+<div class="cover">
+  <div class="top"><div>جامعة العلوم والتكنولوجيا – إب</div><div>كلية الحاسبات</div></div>
+  <div class="band">
+    <div class="subt">مشروع تطبيقي في مقرر تحليل وعرض البيانات</div>
+    <h1>تقييم دور المشاريع الجماعية<br>ورابطة الفريق</h1>
+    <div class="subt">دراسة استطلاعية على عينة من طلبة الجامعة</div>
+  </div>
+  <table>
+    <tr><td>إعداد الطالب:</td><td>عيسى إبراهيم أحمد علي شايع</td></tr>
+    <tr><td>إشراف:</td><td>د. رضوان شداد</td></tr>
+    <tr><td>أداة الدراسة:</td><td>استبيان إلكتروني (Google Forms)</td></tr>
+    <tr><td>حجم العينة:</td><td>33 طالباً وطالبة</td></tr>
+    <tr><td>التاريخ:</td><td>نوفمبر 2026م</td></tr>
+  </table>
+</div>
+
+<h2>أولاً: مقدمة</h2>
+<p>تعتمد الجامعات بشكل متزايد على المشاريع الجماعية أداةً لتنمية مهارات التعاون والتواصل وتحمّل المسؤولية لدى الطلبة، وهي مهارات يطلبها سوق العمل.
+غير أن نجاح هذه المشاريع مرهون بتماسك الفريق وعدالة توزيع المهام والتزام الأعضاء. ومن هنا جاءت هذه الدراسة لتقييم تجربة طلبة الجامعة مع المشاريع الجماعية،
+والتعرّف على مدى تماسك فرقهم، وأبرز التحديات التي يواجهونها، وعلاقة ذلك برضاهم عن التجربة وتفضيلهم للعمل الفردي أو الجماعي.</p>
+
+<h2>ثانياً: أهداف الدراسة</h2>
+<ol>
+<li>التعرّف على تفضيل الطلبة للعمل الفردي أو الجماعي في المشاريع الأكاديمية وأسباب هذا التفضيل.</li>
+<li>تقييم مدى مساهمة المشاريع الجماعية في تحسين جودة المشاريع واكتساب المهارات.</li>
+<li>قياس مستوى تماسك الفريق: التعاون، والتواصل، والالتزام، وتبادل الخبرات، والمساعدة المتبادلة.</li>
+<li>الكشف عن التحديات التي تواجه الطلبة في توزيع المهام وتنفيذ المشاريع الجماعية.</li>
+<li>دراسة العلاقة بين عدالة توزيع المهام وتماسك الفريق والرضا عن التجربة، وتقديم توصيات لتحسين العمل الجماعي.</li>
+</ol>
+
+<h2>ثالثاً: منهجية الدراسة</h2>
+<ul>
+<li><b>المنهج:</b> المنهج الوصفي التحليلي.</li>
+<li><b>أداة الدراسة:</b> استبيان إلكتروني صُمّم باستخدام <b>Google Forms</b>، ويتكون من 19 سؤالاً: بيانات ديموغرافية (3)، وأسئلة تفضيل العمل وفائدته (4)،
+ومقياس ليكرت الخماسي لتماسك الفريق (5 عبارات)، وأسئلة توزيع المهام والتحديات (4)، وسؤال الرضا، وسؤال مفتوح للمقترحات.</li>
+<li><b>رابط الاستبيان:</b> ..........................................................</li>
+<li><b>أنواع المتغيرات:</b> متغيرات اسمية (التخصص، ونوع العمل المفضّل، والسبب، والتحديات)، ومتغيرات ترتيبية (المستوى، وعدد مرات المشاركة، وتكرار عدالة التوزيع
+ووجود غير الملتزمين، وعبارات ليكرت، والرضا من 1 إلى 5)، ومتغير نصي (المقترحات).</li>
+<li><b>العينة وفترة جمع البيانات:</b> 33 استجابة من طلبة الجامعة من مستويات وتخصصات مختلفة، جُمعت خلال الفترة من 8 إلى 17 نوفمبر 2026م.</li>
+<li><b>المعالجة الإحصائية:</b> صُدّرت الاستجابات إلى ملف CSV، وحُسبت التكرارات والنسب المئوية، والمتوسط الحسابي، والوسيط، والانحراف المعياري،
+والجداول التقاطعية، ومعامل ارتباط الرتب لسبيرمان. واستُخدمت المخططات الدائرية للمتغيرات الاسمية قليلة الفئات، والأعمدة للمتغيرات الترتيبية،
+والأعمدة الأفقية المرتبة للفئات المتعددة، والأعمدة المكدسة لمقياس ليكرت.</li>
+</ul>
+
+<h2>رابعاً: خصائص عينة الدراسة</h2>
+<section class="fig"><h3><span class="fn">شكل 1</span> توزيع أفراد العينة حسب المستوى الدراسي</h3>
+<div class="chart"><div class="vbars" style="height:230px"><div class="vcol"><div class="vval">5<br><small>15.2%</small></div>
+<div class="vb" style="height:50px"></div><div class="vlab">المستوى الأول</div></div><div class="vcol"><div class="vval">5<br><small>15.2%</small></div>
+<div class="vb" style="height:50px"></div><div class="vlab">المستوى الثاني</div></div><div class="vcol"><div class="vval">3<br><small>9.1%</small></div>
+<div class="vb" style="height:30px"></div><div class="vlab">المستوى الثالث</div></div><div class="vcol"><div class="vval">14<br><small>42.4%</small></div>
+<div class="vb top" style="height:140px"></div><div class="vlab">المستوى الرابع</div></div><div class="vcol"><div class="vval">6<br><small>18.2%</small></div>
+<div class="vb" style="height:60px"></div><div class="vlab">المستوى الخامس أو أعلى</div></div></div></div><div class="comment"><b>التحليل:</b> يشكّل طلبة المستوى الرابع النسبة الأكبر (42.4%)، يليهم المستوى الخامس فأعلى (18.2%)، ثم المستويان الأول والثاني (15.2% لكل منهما)، والثالث (9.1%). أي أن العينة تغطي جميع المستويات، مع غلبة للمستويات المتقدمة (60.6% من الرابع فأعلى) الذين يُفترض أنهم خاضوا تجارب أكثر في المشاريع الجماعية.</div></section>
+<section class="fig"><h3><span class="fn">شكل 2</span> توزيع أفراد العينة حسب التخصص</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">تقنية المعلومات</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">15 <small>(45.5%)</small></div></div><div class="hrow"><div class="hl">الطب والعلوم الصحية</div><div class="track"><div class="bar" style="width:33.3%"></div></div>
+<div class="hv">5 <small>(15.2%)</small></div></div><div class="hrow"><div class="hl">تخصص آخر</div><div class="track"><div class="bar" style="width:20.0%"></div></div>
+<div class="hv">3 <small>(9.1%)</small></div></div><div class="hrow"><div class="hl">إدارة الأعمال</div><div class="track"><div class="bar" style="width:20.0%"></div></div>
+<div class="hv">3 <small>(9.1%)</small></div></div><div class="hrow"><div class="hl">الهندسة</div><div class="track"><div class="bar" style="width:13.3%"></div></div>
+<div class="hv">2 <small>(6.1%)</small></div></div><div class="hrow"><div class="hl">المحاسبة</div><div class="track"><div class="bar" style="width:13.3%"></div></div>
+<div class="hv">2 <small>(6.1%)</small></div></div><div class="hrow"><div class="hl">امن سيبراني</div><div class="track"><div class="bar" style="width:13.3%"></div></div>
+<div class="hv">2 <small>(6.1%)</small></div></div><div class="hrow"><div class="hl">علوم الحاسوب</div><div class="track"><div class="bar" style="width:6.7%"></div></div>
+<div class="hv">1 <small>(3.0%)</small></div></div></div></div><div class="comment"><b>التحليل:</b> يمثّل طلبة تقنية المعلومات النسبة الأكبر (45.5%)، يليهم الطب والعلوم الصحية (15.2%)، ثم إدارة الأعمال و«تخصص آخر» (9.1% لكل منهما)، إلى جانب الهندسة والمحاسبة والأمن السيبراني وعلوم الحاسوب. فالعينة متنوعة التخصصات، مع غلبة تخصصات الحاسوب: تقنية المعلومات والأمن السيبراني وعلوم الحاسوب (54.5% مجتمعة).</div></section>
+<section class="fig"><h3><span class="fn">شكل 3</span> عدد مرات المشاركة في مشاريع جماعية خلال الدراسة</h3>
+<div class="chart"><div class="vbars" style="height:230px"><div class="vcol"><div class="vval">5<br><small>15.2%</small></div>
+<div class="vb" style="height:70px"></div><div class="vlab">لم أشارك من قبل</div></div><div class="vcol"><div class="vval">8<br><small>24.2%</small></div>
+<div class="vb" style="height:112px"></div><div class="vlab">مرة واحدة</div></div><div class="vcol"><div class="vval">3<br><small>9.1%</small></div>
+<div class="vb" style="height:42px"></div><div class="vlab">مرتان</div></div><div class="vcol"><div class="vval">10<br><small>30.3%</small></div>
+<div class="vb top" style="height:140px"></div><div class="vlab">من 3 إلى 5 مرات</div></div><div class="vcol"><div class="vval">7<br><small>21.2%</small></div>
+<div class="vb" style="height:98px"></div><div class="vlab">أكثر من 5 مرات</div></div></div></div><div class="comment"><b>التحليل:</b> شارك 51.5% من الطلاب في مشاريع جماعية ثلاث مرات فأكثر (30.3% من 3 إلى 5 مرات، و21.2% أكثر من 5 مرات)، مقابل 33.3% شاركوا مرة أو مرتين، و15.2% لم يشاركوا من قبل. أي أن أغلب العينة لديها خبرة فعلية تجعل تقييمها مبنياً على تجربة حقيقية.</div></section>
+<h2>خامساً: تفضيل العمل الفردي أو الجماعي</h2>
+<section class="fig"><h3><span class="fn">شكل 4</span> نوع العمل المفضّل عند تنفيذ المشاريع الأكاديمية</h3>
+<div class="chart"><div class="donutwrap"><div class="donut" style="background:conic-gradient(#1f6f8b 0.00deg 163.64deg,#e0a43a 163.64deg 294.55deg,#9bb7c4 294.55deg 360.00deg)"><div class="hole">ن = 33</div></div>
+<div class="legend"><div class="lg"><span class="sw" style="background:#1f6f8b"></span>العمل الفردي: <b>15</b> (45.5%)</div><div class="lg"><span class="sw" style="background:#e0a43a"></span>كلاهما حسب طبيعة المشروع: <b>12</b> (36.4%)</div><div class="lg"><span class="sw" style="background:#9bb7c4"></span>العمل الجماعي: <b>6</b> (18.2%)</div></div></div></div><div class="comment"><b>التحليل:</b> النتيجة اللافتة أن <b>العمل الفردي هو الأكثر تفضيلاً</b> (45.5%)، يليه «كلاهما حسب طبيعة المشروع» (36.4%)، بينما لا يفضّل العمل الجماعي صراحةً سوى 18.2%. وهذا يشير إلى تحفّظ واضح لدى الطلاب تجاه المشاريع الجماعية، وسنرى في الأشكال اللاحقة أن سببه الأساسي التجارب السلبية في توزيع المهام والتزام الأعضاء.</div></section>
+<section class="fig"><h3><span class="fn">شكل 5</span> السبب الرئيسي لتفضيل نوع العمل</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">تبادل الأفكار والخبرات</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">11 <small>(33.3%)</small></div></div><div class="hrow"><div class="hl">سرعة إنجاز المشروع</div><div class="track"><div class="bar" style="width:63.6%"></div></div>
+<div class="hv">7 <small>(21.2%)</small></div></div><div class="hrow"><div class="hl">سهولة التركيز والاستقلالية</div><div class="track"><div class="bar" style="width:54.5%"></div></div>
+<div class="hv">6 <small>(18.2%)</small></div></div><div class="hrow"><div class="hl">اكتساب مهارات التعاون والعمل ضمن فريق</div><div class="track"><div class="bar" style="width:54.5%"></div></div>
+<div class="hv">6 <small>(18.2%)</small></div></div><div class="hrow"><div class="hl">تجنب الخلافات والمشكلات</div><div class="track"><div class="bar" style="width:27.3%"></div></div>
+<div class="hv">3 <small>(9.1%)</small></div></div></div></div><div class="comment"><b>التحليل:</b> يأتي «تبادل الأفكار والخبرات» أولاً (33.3%)، ثم «سرعة إنجاز المشروع» (21.2%)، ثم «سهولة التركيز والاستقلالية» و«اكتساب مهارات التعاون» (18.2% لكل منهما)، و«تجنب الخلافات» (9.1%). فالأسباب المرتبطة بالعمل الجماعي (تبادل الأفكار ومهارات التعاون) تمثل 51.5%، وتلك المرتبطة بالعمل الفردي (التركيز وتجنب الخلافات) 27.3%، مما يدل على أن الطلاب يدركون مزايا العمل الجماعي حتى لو لم يفضّلوه.</div></section>
+<section class="fig"><h3><span class="fn">شكل 6</span> مدى مساهمة المشاريع الجماعية في تحسين جودة المشاريع (من 1 إلى 5)</h3>
+<div class="chart"><div class="tiles"><div class="tile"><div class="tv">3.58</div><div class="tl">المتوسط من 5</div></div><div class="tile"><div class="tv">4</div><div class="tl">الوسيط</div></div><div class="tile"><div class="tv">1.37</div><div class="tl">الانحراف المعياري</div></div></div><div class="vbars" style="height:230px"><div class="vcol"><div class="vval">3<br><small>9.1%</small></div>
+<div class="vb" style="height:35px"></div><div class="vlab">1</div></div><div class="vcol"><div class="vval">5<br><small>15.2%</small></div>
+<div class="vb" style="height:58px"></div><div class="vlab">2</div></div><div class="vcol"><div class="vval">7<br><small>21.2%</small></div>
+<div class="vb" style="height:82px"></div><div class="vlab">3</div></div><div class="vcol"><div class="vval">6<br><small>18.2%</small></div>
+<div class="vb" style="height:70px"></div><div class="vlab">4</div></div><div class="vcol"><div class="vval">12<br><small>36.4%</small></div>
+<div class="vb top" style="height:140px"></div><div class="vlab">5</div></div></div></div><div class="note">1 = لا تساهم إطلاقاً، 5 = تساهم بدرجة كبيرة جداً.</div><div class="comment"><b>التحليل:</b> بلغ المتوسط 3.58 من 5 (درجة مرتفعة)، واختار 36.4% أعلى درجة (5)، أي أن 54.5% يرون مساهمة كبيرة (4 أو 5). في المقابل يرى 24.2% أن المساهمة ضعيفة (1 أو 2). والانحراف المعياري المرتفع (1.37) يعكس تبايناً كبيراً في الآراء.</div></section>
+<section class="fig"><h3><span class="fn">شكل 7</span> هل يساعد العمل الجماعي على اكتساب مهارات وخبرات جديدة؟</h3>
+<div class="chart"><div class="vbars" style="height:230px"><div class="vcol"><div class="vval">2<br><small>6.1%</small></div>
+<div class="vb" style="height:19px"></div><div class="vlab">لا</div></div><div class="vcol"><div class="vval">6<br><small>18.2%</small></div>
+<div class="vb" style="height:56px"></div><div class="vlab">بدرجة قليلة</div></div><div class="vcol"><div class="vval">10<br><small>30.3%</small></div>
+<div class="vb" style="height:93px"></div><div class="vlab">نعم، بدرجة متوسطة</div></div><div class="vcol"><div class="vval">15<br><small>45.5%</small></div>
+<div class="vb top" style="height:140px"></div><div class="vlab">نعم، بدرجة كبيرة</div></div></div></div><div class="comment"><b>التحليل:</b> يرى 75.8% أن العمل الجماعي يكسبهم مهارات وخبرات جديدة (45.5% بدرجة كبيرة، و30.3% بدرجة متوسطة)، ولا ينفي ذلك سوى 6.1%. وهذا يكشف تناقضاً مهماً: ثلاثة أرباع الطلاب يقرّون بفائدة العمل الجماعي في المهارات، لكن 45.5% منهم يفضّلون العمل الفردي.</div></section>
+<section class="fig"><h3><span class="fn">شكل 8</span> هل المشاريع الجماعية أكثر فائدة من الفردية في تنمية المهارات الأكاديمية؟</h3>
+<div class="chart"><div class="donutwrap"><div class="donut" style="background:conic-gradient(#1f6f8b 0.00deg 120.00deg,#e0a43a 120.00deg 261.82deg,#9bb7c4 261.82deg 360.00deg)"><div class="hole">ن = 33</div></div>
+<div class="legend"><div class="lg"><span class="sw" style="background:#1f6f8b"></span>نعم: <b>11</b> (33.3%)</div><div class="lg"><span class="sw" style="background:#e0a43a"></span>إلى حد ما: <b>13</b> (39.4%)</div><div class="lg"><span class="sw" style="background:#9bb7c4"></span>لا: <b>9</b> (27.3%)</div></div></div></div><div class="comment"><b>التحليل:</b> تتوزع الإجابات بين «إلى حد ما» (39.4%) و«نعم» (33.3%) و«لا» (27.3%). أي أن 72.7% يرون للمشاريع الجماعية أفضلية كاملة أو جزئية، لكن الحماس لها ليس مطلقاً؛ فالإجابة الأكثر تكراراً هي «إلى حد ما»، أي أن فائدتها مشروطة بظروف الفريق.</div></section>
+<h2>سادساً: تماسك الفريق (مقياس ليكرت)</h2>
+<section class="fig"><h3><span class="fn">شكل 9</span> توزيع إجابات عبارات تماسك الفريق</h3>
+<div class="chart"><div class="glegend"><span class="sw" style="background:#1f6f8b"></span>موافق بشدة<span class="sw" style="background:#8fb8cc"></span>موافق<span class="sw" style="background:#d9d9d9"></span>محايد<span class="sw" style="background:#e3a08c"></span>غير موافق<span class="sw" style="background:#b5523b"></span>غير موافق بشدة</div><div class="likert"><div class="lrow"><div class="ll">8. يتعاون أعضاء الفريق لتحقيق أهداف المشروع المشتركة</div><div class="lbar"><div class="seg" style="width:24.24%;background:#1f6f8b">8</div><div class="seg" style="width:21.21%;background:#8fb8cc">7</div><div class="seg" style="width:24.24%;background:#d9d9d9">8</div><div class="seg" style="width:24.24%;background:#e3a08c">8</div><div class="seg" style="width:6.06%;background:#b5523b">2</div></div><div class="lm">3.33</div></div><div class="lrow"><div class="ll">9. يوجد تواصل فعال بين أعضاء الفريق</div><div class="lbar"><div class="seg" style="width:24.24%;background:#1f6f8b">8</div><div class="seg" style="width:18.18%;background:#8fb8cc">6</div><div class="seg" style="width:27.27%;background:#d9d9d9">9</div><div class="seg" style="width:6.06%;background:#e3a08c">2</div><div class="seg" style="width:24.24%;background:#b5523b">8</div></div><div class="lm">3.12</div></div><div class="lrow"><div class="ll">10. يلتزم أعضاء الفريق بالمهام الموكلة إليهم</div><div class="lbar"><div class="seg" style="width:24.24%;background:#1f6f8b">8</div><div class="seg" style="width:18.18%;background:#8fb8cc">6</div><div class="seg" style="width:24.24%;background:#d9d9d9">8</div><div class="seg" style="width:18.18%;background:#e3a08c">6</div><div class="seg" style="width:15.15%;background:#b5523b">5</div></div><div class="lm">3.18</div></div><div class="lrow"><div class="ll">11. يتبادل أعضاء الفريق الأفكار والخبرات بصورة إيجابية</div><div class="lbar"><div class="seg" style="width:30.30%;background:#1f6f8b">10</div><div class="seg" style="width:24.24%;background:#8fb8cc">8</div><div class="seg" style="width:12.12%;background:#d9d9d9">4</div><div class="seg" style="width:15.15%;background:#e3a08c">5</div><div class="seg" style="width:18.18%;background:#b5523b">6</div></div><div class="lm">3.33</div></div><div class="lrow"><div class="ll">12. يساعد أعضاء الفريق بعضهم عند مواجهة الصعوبات</div><div class="lbar"><div class="seg" style="width:27.27%;background:#1f6f8b">9</div><div class="seg" style="width:27.27%;background:#8fb8cc">9</div><div class="seg" style="width:18.18%;background:#d9d9d9">6</div><div class="seg" style="width:24.24%;background:#e3a08c">8</div><div class="seg" style="width:3.03%;background:#b5523b">1</div></div><div class="lm">3.52</div></div></div></div><div class="comment"><b>التحليل:</b> تظهر الإجابات <b>منقسمة</b> في جميع العبارات: فلكل عبارة كتلة واضحة من الموافقة (الأزرق) وكتلة واضحة من عدم الموافقة (الأحمر). وأوضح مثال عبارة «يوجد تواصل فعال بين أعضاء الفريق»، إذ اختار 8 طلاب (24.2%) «غير موافق بشدة»، وهي أعلى نسبة رفض قاطع في المقياس. فتجارب الطلاب مع الفرق متباينة جداً: بعضهم في فرق متماسكة، وبعضهم في فرق ضعيفة.</div></section>
+<section class="fig"><h3><span class="fn">شكل 10</span> ترتيب عبارات تماسك الفريق حسب المتوسط الحسابي</h3>
+<div class="chart"><table class="tbl lik"><tr><th>الترتيب</th><th>رقم</th><th>العبارة</th><th>المتوسط</th><th>الانحراف المعياري</th><th>الدرجة</th></tr><tr><td>1</td><td>12</td><td class="tx">يساعد أعضاء الفريق بعضهم عند مواجهة الصعوبات</td><td>3.52</td><td>1.23</td><td>مرتفعة</td></tr><tr><td>2</td><td>8</td><td class="tx">يتعاون أعضاء الفريق لتحقيق أهداف المشروع المشتركة</td><td>3.33</td><td>1.27</td><td>متوسطة</td></tr><tr><td>3</td><td>11</td><td class="tx">يتبادل أعضاء الفريق الأفكار والخبرات بصورة إيجابية</td><td>3.33</td><td>1.51</td><td>متوسطة</td></tr><tr><td>4</td><td>10</td><td class="tx">يلتزم أعضاء الفريق بالمهام الموكلة إليهم</td><td>3.18</td><td>1.40</td><td>متوسطة</td></tr><tr><td>5</td><td>9</td><td class="tx">يوجد تواصل فعال بين أعضاء الفريق</td><td>3.12</td><td>1.49</td><td>متوسطة</td></tr>
+<tr class="tot"><td colspan="3">المتوسط العام لتماسك الفريق</td><td>3.30</td><td></td><td>متوسطة</td></tr></table></div><div class="note">المقياس: 1 = غير موافق بشدة، 5 = موافق بشدة. مفتاح التفسير (طول الفئة 0.8): 1.00–1.80 منخفضة جداً، 1.81–2.60 منخفضة، 2.61–3.40 متوسطة، 3.41–4.20 مرتفعة، 4.21–5.00 مرتفعة جداً.</div><div class="comment"><b>التحليل:</b> بلغ المتوسط العام لتماسك الفريق 3.30 بدرجة «متوسطة». وجاءت في المرتبة الأولى عبارة «يساعد أعضاء الفريق بعضهم عند مواجهة الصعوبات» (3.52، مرتفعة)، بينما جاءت في المرتبة الأخيرة عبارتا «التواصل الفعال» (3.12) و«التزام الأعضاء بالمهام» (3.18). أي أن روح المساعدة موجودة عند الأزمات، لكن <b>التواصل اليومي والالتزام بالمهام</b> هما نقطتا الضعف الأساسيتان في الفرق. والانحرافات المعيارية المرتفعة (1.23 إلى 1.51) تؤكد تباين التجارب.</div></section>
+<h2>سابعاً: توزيع المهام والتحديات</h2>
+<section class="fig"><h3><span class="fn">شكل 11</span> هل يتم توزيع المهام بين أعضاء الفريق بصورة عادلة؟</h3>
+<div class="chart"><div class="vbars" style="height:230px"><div class="vcol"><div class="vval">3<br><small>9.1%</small></div>
+<div class="vb" style="height:35px"></div><div class="vlab">أبداً</div></div><div class="vcol"><div class="vval">6<br><small>18.2%</small></div>
+<div class="vb" style="height:70px"></div><div class="vlab">نادراً</div></div><div class="vcol"><div class="vval">12<br><small>36.4%</small></div>
+<div class="vb top" style="height:140px"></div><div class="vlab">أحياناً</div></div><div class="vcol"><div class="vval">8<br><small>24.2%</small></div>
+<div class="vb" style="height:93px"></div><div class="vlab">غالباً</div></div><div class="vcol"><div class="vval">4<br><small>12.1%</small></div>
+<div class="vb" style="height:47px"></div><div class="vlab">دائماً</div></div></div></div><div class="comment"><b>التحليل:</b> يرى 36.4% فقط أن المهام توزَّع بعدالة غالباً أو دائماً، و36.4% «أحياناً»، بينما يرى 27.3% أنها نادراً أو أبداً ما توزَّع بعدالة. أي أن قرابة ثلثي الطلاب (63.6%) لا يجدون العدالة في توزيع المهام قاعدةً ثابتة في فرقهم.</div></section>
+<section class="fig"><h3><span class="fn">شكل 12</span> هل واجهت صعوبة في توزيع المهام والمسؤوليات داخل الفريق؟</h3>
+<div class="chart"><div class="donutwrap"><div class="donut" style="background:conic-gradient(#1f6f8b 0.00deg 196.36deg,#e0a43a 196.36deg 316.36deg,#9bb7c4 316.36deg 360.00deg)"><div class="hole">ن = 33</div></div>
+<div class="legend"><div class="lg"><span class="sw" style="background:#1f6f8b"></span>نعم: <b>18</b> (54.5%)</div><div class="lg"><span class="sw" style="background:#e0a43a"></span>أحياناً: <b>11</b> (33.3%)</div><div class="lg"><span class="sw" style="background:#9bb7c4"></span>لا: <b>4</b> (12.1%)</div></div></div></div><div class="comment"><b>التحليل:</b> أجاب أكثر من نصف الطلاب (54.5%) بـ«نعم»، و33.3% بـ«أحياناً»، أي أن <b>87.9%</b> واجهوا صعوبة في توزيع المهام ولو أحياناً، ولم ينجُ من هذه المشكلة سوى 12.1%. فتوزيع المهام هو التحدي الأكثر شيوعاً في تجربة المشاريع الجماعية.</div></section>
+<section class="fig"><h3><span class="fn">شكل 13</span> أبرز التحديات أثناء تنفيذ المشاريع الجماعية (سؤال متعدد الإجابات)</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">عدم الالتزام بالمواعيد النهائية</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">15 <small>(45.5%)</small></div></div><div class="hrow"><div class="hl">اختلاف وجهات النظر وكثرة الخلافات</div><div class="track"><div class="bar" style="width:86.7%"></div></div>
+<div class="hv">13 <small>(39.4%)</small></div></div><div class="hrow"><div class="hl">الاعتماد على عضو واحد في إنجاز المشروع</div><div class="track"><div class="bar" style="width:80.0%"></div></div>
+<div class="hv">12 <small>(36.4%)</small></div></div><div class="hrow"><div class="hl">صعوبة تنسيق أوقات العمل والاجتماعات</div><div class="track"><div class="bar" style="width:66.7%"></div></div>
+<div class="hv">10 <small>(30.3%)</small></div></div><div class="hrow"><div class="hl">عدم تعاون بعض الأعضاء</div><div class="track"><div class="bar" style="width:66.7%"></div></div>
+<div class="hv">10 <small>(30.3%)</small></div></div><div class="hrow"><div class="hl">ضعف التواصل بين أعضاء الفريق</div><div class="track"><div class="bar" style="width:53.3%"></div></div>
+<div class="hv">8 <small>(24.2%)</small></div></div><div class="hrow"><div class="hl">عدم عدالة توزيع المهام</div><div class="track"><div class="bar" style="width:46.7%"></div></div>
+<div class="hv">7 <small>(21.2%)</small></div></div><div class="hrow"><div class="hl">ضعف التنظيم والتخطيط</div><div class="track"><div class="bar" style="width:33.3%"></div></div>
+<div class="hv">5 <small>(15.2%)</small></div></div></div></div><div class="note">النسب محسوبة من إجمالي عدد الطلاب (33)، ومجموعها يتجاوز 100% لأن الطالب يمكنه اختيار أكثر من تحدٍّ.</div><div class="comment"><b>التحليل:</b> يتصدر «عدم الالتزام بالمواعيد النهائية» التحديات (45.5%)، يليه «اختلاف وجهات النظر وكثرة الخلافات» (39.4%)، ثم «الاعتماد على عضو واحد في إنجاز المشروع» (36.4%)، ثم صعوبة تنسيق الأوقات وعدم تعاون بعض الأعضاء (30.3% لكل منهما). ويلاحظ أن أغلب التحديات <b>سلوكية</b> تتعلق بالتزام الأعضاء وتعاونهم، أكثر من كونها تنظيمية مثل «ضعف التخطيط» (15.2%). واختار الطالب في المتوسط 2.4 تحدٍّ.</div></section>
+<section class="fig"><h3><span class="fn">شكل 14</span> هل يوجد أعضاء في فريقك لا يلتزمون بأداء المهام الموكلة إليهم؟</h3>
+<div class="chart"><div class="vbars" style="height:230px"><div class="vcol"><div class="vval">1<br><small>3.0%</small></div>
+<div class="vb" style="height:11px"></div><div class="vlab">أبداً</div></div><div class="vcol"><div class="vval">5<br><small>15.2%</small></div>
+<div class="vb" style="height:54px"></div><div class="vlab">نادراً</div></div><div class="vcol"><div class="vval">13<br><small>39.4%</small></div>
+<div class="vb top" style="height:140px"></div><div class="vlab">أحياناً</div></div><div class="vcol"><div class="vval">3<br><small>9.1%</small></div>
+<div class="vb" style="height:32px"></div><div class="vlab">غالباً</div></div><div class="vcol"><div class="vval">11<br><small>33.3%</small></div>
+<div class="vb" style="height:118px"></div><div class="vlab">دائماً</div></div></div></div><div class="comment"><b>التحليل:</b> أفاد 33.3% بأن في فرقهم أعضاء غير ملتزمين «دائماً»، و9.1% «غالباً»، و39.4% «أحياناً»، أي أن <b>81.8%</b> صادفوا أعضاء غير ملتزمين ولو أحياناً، ولم يقل «أبداً» إلا طالب واحد. وهذه الظاهرة، المعروفة بـ«التكاسل الاجتماعي» (Social Loafing) أو الاتكالية، تفسّر لماذا جاء «الاعتماد على عضو واحد» من أبرز التحديات.</div></section>
+<h2>ثامناً: الرضا عن تجربة المشاريع الجماعية</h2>
+<section class="fig"><h3><span class="fn">شكل 15</span> مدى الرضا عن تجربة المشاريع الجماعية (من 1 إلى 5)</h3>
+<div class="chart"><div class="tiles"><div class="tile"><div class="tv">3.12</div><div class="tl">المتوسط من 5</div></div><div class="tile"><div class="tv">42.4%</div><div class="tl">راضون (4 أو 5)</div></div><div class="tile"><div class="tv">36.4%</div><div class="tl">غير راضين (1 أو 2)</div></div></div><div class="vbars" style="height:230px"><div class="vcol"><div class="vval">6<br><small>18.2%</small></div>
+<div class="vb" style="height:105px"></div><div class="vlab">1</div></div><div class="vcol"><div class="vval">6<br><small>18.2%</small></div>
+<div class="vb" style="height:105px"></div><div class="vlab">2</div></div><div class="vcol"><div class="vval">7<br><small>21.2%</small></div>
+<div class="vb" style="height:122px"></div><div class="vlab">3</div></div><div class="vcol"><div class="vval">6<br><small>18.2%</small></div>
+<div class="vb" style="height:105px"></div><div class="vlab">4</div></div><div class="vcol"><div class="vval">8<br><small>24.2%</small></div>
+<div class="vb top" style="height:140px"></div><div class="vlab">5</div></div></div></div><div class="note">1 = غير راضٍ إطلاقاً، 5 = راضٍ جداً.</div><div class="comment"><b>التحليل:</b> بلغ متوسط الرضا 3.12 من 5 (درجة متوسطة)، لكن هذا المتوسط يخفي <b>استقطاباً</b> واضحاً: 42.4% راضون (4 أو 5)، و36.4% غير راضين (1 أو 2)، و21.2% فقط في المنتصف. أي أن الطلاب ينقسمون إلى فريقين: من خاض تجربة جيدة، ومن خاض تجربة سيئة، وقليل منهم محايد.</div></section>
+<h2>تاسعاً: العلاقات بين متغيرات الدراسة</h2>
+<p>لفهم أسباب تفضيل العمل الفردي وتباين الرضا، رُبطت إجابات الطلاب ببعضها عبر جداول تقاطعية، وحُسب <b>معامل ارتباط الرتب (سبيرمان)</b> لأن المتغيرات ترتيبية.</p>
+<section class="fig"><h3><span class="fn">شكل 16</span> اتجاهات الطلاب حسب نوع العمل المفضّل</h3>
+<div class="chart"><table class="tbl"><tr><th>نوع العمل المفضّل</th><th>العدد</th><th>مساهمة المشاريع في الجودة (من 5)</th><th>تماسك فريقه (من 5)</th><th>الرضا (من 5)</th><th>يرون الجماعي «ليس أفضل»</th></tr><tr><td>العمل الجماعي</td><td>6</td><td>4.50</td><td>3.80</td><td>4.17</td><td>0</td></tr><tr><td>كلاهما حسب طبيعة المشروع</td><td>12</td><td>4.08</td><td>3.73</td><td>3.75</td><td>1</td></tr><tr><td>العمل الفردي</td><td>15</td><td>2.80</td><td>2.75</td><td>2.20</td><td>8</td></tr></table></div><div class="comment"><b>التحليل:</b> يتضح الفرق بين المجموعات بشدة: من يفضّلون العمل الفردي يقيّمون تماسك فرقهم بـ 2.75 فقط، ورضاهم 2.20، مقابل 3.80 و4.17 لمن يفضّلون العمل الجماعي. كما أن 8 من 9 طلاب قالوا إن المشاريع الجماعية «ليست أفضل» هم ممن يفضّلون العمل الفردي. وهذا يرجّح أن تفضيل العمل الفردي <b>نتيجةٌ لتجارب سيئة مع الفرق</b>، وليس رفضاً لفكرة العمل الجماعي نفسها.</div></section>
+<section class="fig"><h3><span class="fn">شكل 17</span> نسبة الراضين عن التجربة حسب عدالة توزيع المهام</h3>
+<div class="chart"><div class="hbars"><div class="hrow" style="grid-template-columns:34% 1fr 130px"><div class="hl">توزيع عادل (غالباً/دائماً)</div><div class="track"><div class="bar top" style="width:66.7%"></div></div>
+<div class="hv">66.7% <small>(8 من 12)</small></div></div><div class="hrow" style="grid-template-columns:34% 1fr 130px"><div class="hl">عادل أحياناً</div><div class="track"><div class="bar top" style="width:41.7%"></div></div>
+<div class="hv">41.7% <small>(5 من 12)</small></div></div><div class="hrow" style="grid-template-columns:34% 1fr 130px"><div class="hl">غير عادل (نادراً/أبداً)</div><div class="track"><div class="bar top" style="width:11.1%"></div></div>
+<div class="hv">11.1% <small>(1 من 9)</small></div></div></div></div><div class="comment"><b>التحليل:</b> هذه أوضح نتيجة في الدراسة: <b>66.7%</b> ممن يرون التوزيع عادلاً غالباً أو دائماً راضون عن تجربتهم، مقابل 41.7% لمن يرونه عادلاً أحياناً، و<b>11.1%</b> فقط ممن يرونه غير عادل (طالب واحد من 9)، بل إن 77.8% من هذه المجموعة غير راضين. ومتوسط الرضا ينخفض من 3.83 إلى 2.11. ومعامل الارتباط بين العدالة والرضا (0.47) طردي متوسط، وبين العدالة وتماسك الفريق (0.61) طردي قوي.</div></section>
+<section class="fig"><h3><span class="fn">شكل 18</span> الرضا حسب وجود أعضاء غير ملتزمين في الفريق</h3>
+<div class="chart"><table class="tbl"><tr><th>وجود أعضاء غير ملتزمين</th><th>العدد</th><th>متوسط الرضا (من 5)</th><th>راضون</th><th>غير راضين</th></tr><tr><td>نادراً/أبداً</td><td>6</td><td>4.00</td><td>83.3%</td><td>16.7%</td></tr><tr><td>أحياناً</td><td>13</td><td>3.15</td><td>38.5%</td><td>30.8%</td></tr><tr><td>غالباً/دائماً</td><td>14</td><td>2.71</td><td>28.6%</td><td>50.0%</td></tr></table></div><div class="note">مجموعة «نادراً/أبداً» صغيرة (6 طلاب)، فتُقرأ نسبتها بحذر.</div><div class="comment"><b>التحليل:</b> كلما زاد وجود الأعضاء غير الملتزمين انخفض الرضا: من 4.00 حين يكون ذلك نادراً، إلى 3.15 حين يكون أحياناً، ثم 2.71 حين يكون غالباً أو دائماً، حيث نصف هذه المجموعة (50%) غير راضين. ومعامل الارتباط (−0.31) عكسي ضعيف.</div></section>
+<section class="fig"><h3><span class="fn">شكل 19</span> نسبة الراضين عن التجربة حسب مستوى تماسك الفريق</h3>
+<div class="chart"><div class="hbars"><div class="hrow" style="grid-template-columns:34% 1fr 130px"><div class="hl">تماسك مرتفع (أعلى من 3.5)</div><div class="track"><div class="bar top" style="width:72.2%"></div></div>
+<div class="hv">72.2% <small>(13 من 18)</small></div></div><div class="hrow" style="grid-template-columns:34% 1fr 130px"><div class="hl">تماسك متوسط (2.6–3.5)</div><div class="track"><div class="bar top" style="width:14.3%"></div></div>
+<div class="hv">14.3% <small>(1 من 7)</small></div></div><div class="hrow" style="grid-template-columns:34% 1fr 130px"><div class="hl">تماسك منخفض (2.5 فأقل)</div><div class="track"><div class="bar top" style="width:0.0%"></div></div>
+<div class="hv">0.0% <small>(0 من 8)</small></div></div></div></div><div class="note">مستوى التماسك = متوسط إجابة الطالب على عبارات تماسك الفريق الخمس.</div><div class="comment"><b>التحليل:</b> الطلاب في فرق متماسكة راضون بنسبة 72.2% (متوسط رضا 3.83)، بينما <b>لم يرضَ أحد</b> ممن كان تماسك فرقهم منخفضاً (متوسط رضا 1.62، وجميعهم الثمانية غير راضين). ومعامل الارتباط بين التماسك والرضا (0.56) طردي متوسط، وهو من أقوى الارتباطات في الدراسة.</div></section>
+<section class="fig"><h3><span class="fn">شكل 20</span> ملخص معاملات الارتباط (سبيرمان) بين متغيرات الدراسة</h3>
+<div class="chart"><table class="tbl"><tr><th>العلاقة</th><th>معامل الارتباط</th><th>ن</th><th>قوة العلاقة واتجاهها</th></tr><tr><td><span style="display:block;text-align:right">عدالة توزيع المهام × تماسك الفريق</span></td><td>0.61</td><td>33</td><td>قوية طردية</td></tr><tr><td><span style="display:block;text-align:right">تماسك الفريق × الرضا</span></td><td>0.56</td><td>33</td><td>متوسطة طردية</td></tr><tr><td><span style="display:block;text-align:right">مساهمة المشاريع في الجودة × الرضا</span></td><td>0.52</td><td>33</td><td>متوسطة طردية</td></tr><tr><td><span style="display:block;text-align:right">عدالة توزيع المهام × الرضا</span></td><td>0.47</td><td>33</td><td>متوسطة طردية</td></tr><tr><td><span style="display:block;text-align:right">عدالة التوزيع × صعوبة توزيع المهام</span></td><td>-0.38</td><td>33</td><td>ضعيفة عكسية</td></tr><tr><td><span style="display:block;text-align:right">وجود أعضاء غير ملتزمين × الرضا</span></td><td>-0.31</td><td>33</td><td>ضعيفة عكسية</td></tr><tr><td><span style="display:block;text-align:right">وجود أعضاء غير ملتزمين × تماسك الفريق</span></td><td>-0.29</td><td>33</td><td>ضعيفة عكسية</td></tr><tr><td><span style="display:block;text-align:right">صعوبة توزيع المهام × الرضا</span></td><td>-0.22</td><td>33</td><td>ضعيفة عكسية</td></tr><tr><td><span style="display:block;text-align:right">عدد التحديات × الرضا</span></td><td>-0.06</td><td>33</td><td>لا توجد علاقة تُذكر</td></tr></table></div><div class="note">تفسير قوة الارتباط: أقل من 0.10 لا توجد علاقة تُذكر، 0.10–0.19 ضعيفة جداً، 0.20–0.39 ضعيفة، 0.40–0.59 متوسطة، 0.60 فأكثر قوية. الإشارة السالبة تعني علاقة عكسية.</div><div class="comment"><b>التحليل:</b> أقوى علاقة هي بين عدالة توزيع المهام وتماسك الفريق (0.61، قوية)، يليها التماسك مع الرضا (0.56)، ثم تقييم مساهمة المشاريع مع الرضا (0.52)، ثم العدالة مع الرضا (0.47). فالصورة متسقة: <b>التوزيع العادل يصنع فريقاً متماسكاً، والفريق المتماسك يصنع رضاً عن التجربة</b>. أما عدد التحديات التي اختارها الطالب فلا علاقة له بالرضا (−0.06)، أي أن المهم ليس كثرة المشكلات بل نوعها، وأخطرها عدم العدالة وعدم الالتزام.</div></section>
+<h2>عاشراً: مقترحات الطلاب</h2>
+<section class="fig"><h3><span class="fn">شكل 21</span> تصنيف مقترحات الطلاب لتحسين العمل الجماعي (سؤال مفتوح)</h3>
+<div class="chart"><table class="tbl"><tr><th>التصنيف</th><th>العدد</th></tr><tr><td>توزيع المهام بوضوح وعدالة حسب مهارات كل عضو، مع خطة وجدول زمني</td><td>7</td></tr><tr><td>محاسبة غير الملتزمين وحسن اختيار أعضاء الفريق (مثل توثيق دور كل عضو)</td><td>4</td></tr><tr><td>وجود قائد أو مسؤول حازم يدير الفريق ويتابعه</td><td>3</td></tr><tr><td>اجتماعات دورية وتواصل مستمر لمتابعة الإنجاز</td><td>3</td></tr><tr><td>الالتزام بالمواعيد</td><td>2</td></tr><tr><td>روح التعاون والتفاهم بين الأعضاء</td><td>2</td></tr><tr><td>إجابات بلا مقترح فعلي («لا يوجد» أو رأي عام)</td><td>4</td></tr><tr><td>لم يُجب (السؤال اختياري)</td><td>8</td></tr></table></div><div class="comment"><b>التحليل:</b> أجاب 25 طالباً عن هذا السؤال، وجاءت 21 إجابة بمقترحات فعلية تتركز في اتجاه واحد: <b>التنظيم والمحاسبة</b>. فأكثر المقترحات تكراراً توزيع المهام بوضوح وعدالة حسب مهارات كل عضو مع جدول زمني، ثم محاسبة غير الملتزمين، ووجود قائد حازم، والاجتماعات الدورية. ومن أبرز المقترحات المفصّلة: اقتراح أن يُرفق بالمشروع بيان بدور كل عضو «كي لا يُظلم المجتهد بسبب المهمل»، واقتراح استخدام أداة رقمية لمتابعة سير العمل بشفافية. وتتطابق هذه المقترحات مع التحديات التي ظهرت في الاستبيان، مما يعزز مصداقية النتائج.</div></section>
+
+<h2>حادي عشر: أهم النتائج</h2>
+<ol>
+<li><b>العمل الفردي هو الأكثر تفضيلاً</b> (45.5%) مقابل 18.2% فقط يفضّلون العمل الجماعي، رغم أن 75.8% يقرّون بأن العمل الجماعي يكسبهم مهارات جديدة.</li>
+<li><b>تفضيل العمل الفردي نتيجة لتجارب سيئة:</b> من يفضّلونه يقيّمون تماسك فرقهم بـ 2.75 ورضاهم 2.20، مقابل 3.80 و4.17 لمن يفضّلون الجماعي.</li>
+<li><b>تماسك الفريق متوسط</b> (3.30 من 5)، وأضعف جوانبه التواصل الفعال (3.12) والتزام الأعضاء بالمهام (3.18)، وأقواها المساعدة عند الصعوبات (3.52).</li>
+<li><b>توزيع المهام هو المشكلة الأكبر:</b> 87.9% واجهوا صعوبة في توزيعها ولو أحياناً، و63.6% لا يجدون العدالة في التوزيع قاعدةً ثابتة.</li>
+<li><b>ظاهرة الأعضاء غير الملتزمين منتشرة:</b> 81.8% صادفوها ولو أحياناً، و«الاعتماد على عضو واحد» من أبرز التحديات (36.4%)، بعد عدم الالتزام بالمواعيد (45.5%) والخلافات (39.4%).</li>
+<li><b>العدالة تصنع التماسك، والتماسك يصنع الرضا:</b> 66.7% ممن يرون التوزيع عادلاً راضون، مقابل 11.1% ممن يرونه غير عادل (ارتباط العدالة بالتماسك 0.61، والتماسك بالرضا 0.56).</li>
+<li><b>الرضا مستقطب:</b> المتوسط 3.12، لكن 42.4% راضون و36.4% غير راضين، و21.2% فقط محايدون.</li>
+</ol>
+
+<h2>ثاني عشر: التوصيات</h2>
+<ol>
+<li><b>توزيع المهام كتابياً وبوضوح</b> عند بداية كل مشروع، حسب مهارات كل عضو، مع جدول زمني ومواعيد تسليم مرحلية، وهو أكثر ما اقترحه الطلاب.</li>
+<li><b>إرفاق بيان بدور كل عضو</b> مع المشروع، و<b>تقييم الأعضاء لبعضهم (Peer Evaluation)</b>، بحيث تختلف درجة العضو حسب مساهمته الفعلية، للحد من الاتكالية.</li>
+<li><b>تعيين قائد لكل فريق</b> يتابع الإنجاز، مع تدريب الطلاب على مهارات القيادة وإدارة الخلافات.</li>
+<li><b>متابعة المشرف للفرق</b> عبر نقاط تسليم مرحلية بدل التسليم النهائي فقط، لاكتشاف مشكلات الالتزام مبكراً.</li>
+<li><b>استخدام أدوات رقمية لإدارة المشاريع</b> (مثل Trello أو Google Sheets المشتركة) لمتابعة المهام بشفافية، وتحسين التواصل الذي جاء أضعف جوانب التماسك.</li>
+<li><b>إعطاء الطلاب دوراً في تكوين فرقهم</b> أو مراعاة التوازن عند تكوينها، مع إتاحة خيار العمل الفردي في المشاريع الصغيرة التي لا تتطلب فريقاً.</li>
+</ol>
+
+<h2>ثالث عشر: حدود الدراسة والملاحظات الختامية</h2>
+<div class="box"><ul>
+<li>بلغ حجم العينة 33 استجابة، وهو يتجاوز الحد الأدنى المطلوب (20)، لكنه يبقى محدوداً لتعميم النتائج على جميع طلبة الجامعة، كما أن بعض المجموعات الفرعية صغيرة الحجم.</li>
+<li>أجاب 5 طلاب ذكروا أنهم «لم يشاركوا من قبل» في مشاريع جماعية عن أسئلة تقييم الفريق، وربما اعتمدوا على مشاريع خارج الجامعة أو على انطباعاتهم العامة؛ وقد أُبقيت إجاباتهم لصغر العينة.</li>
+<li>الارتباط لا يعني السببية؛ فالعلاقة بين العدالة والرضا مثلاً قد تتأثر بعوامل أخرى كطبيعة المشروع أو المقرر.</li>
+<li>الإجابات تعبّر عن تقييم الطالب لتجربته، وهي تقديرات ذاتية قد تتأثر بآخر تجربة مرّ بها.</li>
+<li>يُقترح في دراسات لاحقة توسيع العينة، والمقارنة بين التخصصات، وقياس أثر أساليب مثل تقييم الأقران على التزام الأعضاء.</li>
+</ul></div>
+</body></html>
