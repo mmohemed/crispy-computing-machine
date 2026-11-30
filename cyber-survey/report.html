@@ -1,0 +1,299 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>تقرير تحليل استبيان الوعي بالأمن السيبراني والخصوصية الرقمية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Noto Naskh Arabic', serif; color: #222; font-size: 11.5pt; line-height: 1.75; margin: 0; background: #fff; }
+h1, h2, h3, .tv, .fn, th { font-family: 'Cairo', sans-serif; }
+h2 { color: #1f6f8b; font-size: 16pt; border-bottom: 2px solid #1f6f8b; padding-bottom: 4px; margin: 22px 0 10px; break-after: avoid; }
+h3 { font-size: 12pt; margin: 0 0 8px; color: #1d2b33; }
+.fn { background: #1f6f8b; color: #fff; border-radius: 4px; padding: 0 8px; font-size: 10pt; margin-left: 6px; }
+p { margin: 6px 0; text-align: justify; }
+.cover { height: 262mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; padding: 10mm 0; }
+.cover .top div { font-family: 'Cairo'; font-weight: 700; color: #1d2b33; font-size: 16pt; line-height: 2; }
+.cover h1 { font-size: 24pt; color: #1f6f8b; margin: 0 0 10px; line-height: 1.5; }
+.cover .subt { font-family: 'Cairo'; font-size: 14pt; color: #555; }
+.cover .band { border-top: 3px solid #e0a43a; border-bottom: 3px solid #e0a43a; padding: 26px 10px; }
+.cover table { margin: 0 auto; font-size: 13pt; border-collapse: collapse; }
+.cover td { padding: 6px 14px; text-align: right; }
+.cover td:first-child { font-family: 'Cairo'; font-weight: 700; color: #1f6f8b; }
+.fig { border: 1px solid #dfe6ea; border-radius: 8px; padding: 12px 14px; margin: 12px 0; break-inside: avoid; }
+.chart { margin: 6px 0 4px; }
+.comment { background: #f4f8fa; border-right: 4px solid #1f6f8b; padding: 8px 12px; border-radius: 4px; text-align: justify; font-size: 11pt; }
+.note { font-size: 9.5pt; color: #666; margin: 2px 0 6px; }
+.hbars { display: flex; flex-direction: column; gap: 5px; }
+.hrow { display: grid; grid-template-columns: 38% 1fr 78px; align-items: center; gap: 8px; font-size: 10.5pt; }
+.hl { line-height: 1.35; }
+.track { background: #eef2f4; height: 18px; border-radius: 3px; overflow: hidden; }
+.bar { background: #9bb7c4; height: 100%; border-radius: 3px; }
+.bar.top { background: #1f6f8b; }
+.hv { font-family: 'Cairo'; font-weight: 700; font-size: 10pt; }
+.hv small { font-weight: 400; color: #666; }
+.vbars { display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; border-bottom: 1px solid #bbb; padding: 0 6px; margin-bottom: 40px; }
+.vcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; max-width: 90px; }
+.vb { width: 70%; background: #9bb7c4; border-radius: 3px 3px 0 0; }
+.vb.top { background: #1f6f8b; }
+.vval { font-family: 'Cairo'; font-weight: 700; font-size: 10pt; text-align: center; line-height: 1.2; margin-bottom: 3px; }
+.vval small { font-weight: 400; color: #666; font-size: 8.5pt; }
+.vlab { position: absolute; bottom: -38px; font-size: 9.5pt; text-align: center; line-height: 1.25; width: 100%; }
+.donutwrap { display: flex; align-items: center; gap: 28px; padding: 4px 10px; }
+.donut { width: 130px; height: 130px; border-radius: 50%; position: relative; flex: none; }
+.hole { position: absolute; inset: 30px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cairo'; font-weight: 700; color: #444; }
+.legend .lg { margin: 3px 0; font-size: 10.5pt; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin: 0 4px 0 6px; vertical-align: middle; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.two .hrow { grid-template-columns: 42% 1fr 70px; }
+.sub { font-family: 'Cairo'; font-weight: 600; font-size: 10.5pt; color: #555; margin-bottom: 4px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 4px 0 10px; }
+.tile { background: #f4f8fa; border-radius: 6px; padding: 6px 8px; text-align: center; }
+.tv { font-size: 15pt; font-weight: 700; color: #1f6f8b; line-height: 1.4; }
+.tl { font-size: 9.5pt; color: #555; line-height: 1.35; }
+.glegend { font-size: 10pt; margin: 4px 0 8px; }
+.gbars { display: flex; align-items: flex-end; justify-content: space-around; height: 175px; border-bottom: 1px solid #bbb; margin-bottom: 40px; padding: 0 6px; }
+.gcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.gpair { display: flex; align-items: flex-end; gap: 3px; }
+.gb { width: 24px; border-radius: 3px 3px 0 0; position: relative; min-height: 1px; }
+.gb span { position: absolute; top: -18px; width: 100%; text-align: center; font-family: 'Cairo'; font-size: 9pt; font-weight: 700; }
+.gb.lib { background: #1f6f8b; } .gb.dig { background: #e0a43a; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 10pt; margin: 8px 0; }
+.tbl th { background: #1f6f8b; color: #fff; font-weight: 600; padding: 5px 6px; }
+.tbl td { border: 1px solid #dfe6ea; padding: 4px 6px; text-align: center; }
+.tbl td.tx { text-align: right; }
+.tbl tr:nth-child(even) td { background: #f7fafb; }
+.tbl tr.tot td { background: #fdf3e1; font-weight: 700; }
+.likert { display: flex; flex-direction: column; gap: 6px; }
+.lrow { display: grid; grid-template-columns: 44% 1fr 40px; gap: 8px; align-items: center; font-size: 10pt; }
+.ll { line-height: 1.35; }
+.lbar { display: flex; height: 20px; border-radius: 3px; overflow: hidden; }
+.seg { display: flex; align-items: center; justify-content: center; font-family: 'Cairo'; font-size: 8.5pt; font-weight: 700; color: #222; }
+.lm { font-family: 'Cairo'; font-weight: 700; color: #1f6f8b; }
+ul, ol { margin: 4px 0; padding-right: 22px; }
+li { margin: 3px 0; text-align: justify; }
+.box { border: 1px solid #e0a43a; background: #fffaf0; border-radius: 8px; padding: 10px 14px; margin: 10px 0; break-inside: avoid; }
+.ltr { direction: ltr; unicode-bidi: embed; font-family: monospace; font-size: 9pt; word-break: break-all; }
+</style></head><body>
+<div class="cover">
+  <div class="top"><div>جامعة العلوم والتكنولوجيا – إب</div><div>كلية الحاسبات</div></div>
+  <div class="band">
+    <div class="subt">مشروع تطبيقي في مقرر تحليل وعرض البيانات</div>
+    <h1>الوعي بالأمن السيبراني<br>والخصوصية الرقمية</h1>
+    <div class="subt">دراسة استطلاعية على عينة من طلبة الجامعة</div>
+  </div>
+  <table>
+    <tr><td>إعداد الطالب:</td><td>برهان ماجد قايد الزمر</td></tr>
+    <tr><td>إشراف:</td><td>د. رضوان شداد</td></tr>
+    <tr><td>أداة الدراسة:</td><td>استبيان إلكتروني (Google Forms)</td></tr>
+    <tr><td>حجم العينة:</td><td>21 طالباً وطالبة</td></tr>
+    <tr><td>التاريخ:</td><td>نوفمبر 2026م</td></tr>
+  </table>
+</div>
+
+<h2>أولاً: مقدمة</h2>
+<p>أصبح الطالب الجامعي يقضي جزءاً كبيراً من يومه على الإنترنت، ويملك حسابات متعددة في البريد الإلكتروني ووسائل التواصل والمنصات التعليمية والبنوك،
+مما يجعله هدفاً محتملاً لاختراق الحسابات والاحتيال الإلكتروني. ولا تعتمد أغلب هجمات اليوم على الثغرات التقنية بقدر ما تعتمد على <b>الهندسة الاجتماعية</b>،
+أي خداع الضحية نفسها لتكشف بياناتها. ومن هنا جاءت هذه الدراسة لقياس وعي طلبة الجامعة بالأمن السيبراني والخصوصية الرقمية، ليس فقط بسؤالهم عن رأيهم في أنفسهم،
+بل باختبار تصرفهم في مواقف احتيال واقعية.</p>
+
+<h2>ثانياً: أهداف الدراسة</h2>
+<ol>
+<li>التعرّف على سلوكيات الطلبة في إنشاء كلمات المرور وحفظها وتغييرها، ومدى استخدامهم للتحقق بخطوتين.</li>
+<li>قياس وعي الطلبة بالهندسة الاجتماعية وقدرتهم على التصرف الصحيح في مواقف احتيال واقعية.</li>
+<li>التعرّف على سلوكيات الطلبة في حماية خصوصيتهم الرقمية واتجاهاتهم نحو الأمن السيبراني.</li>
+<li>المقارنة بين الوعي العملي الفعلي للطلبة وتقييمهم الذاتي لوعيهم وثقتهم في أنفسهم.</li>
+<li>دراسة أثر التدريب والتخصص على الوعي، وتقديم توصيات لرفع الوعي السيبراني لدى طلبة الجامعة.</li>
+</ol>
+
+<h2>ثالثاً: منهجية الدراسة</h2>
+<ul>
+<li><b>المنهج:</b> المنهج الوصفي التحليلي.</li>
+<li><b>أداة الدراسة:</b> استبيان إلكتروني صُمّم باستخدام <b>Google Forms</b>، ويتكون من 28 سؤالاً في خمسة أقسام: البيانات الديموغرافية (4)، وكلمات المرور وحماية الحسابات (7)،
+والهندسة الاجتماعية والاحتيال (7، منها <b>موقفان عمليان</b>)، ومقياس ليكرت الخماسي للخصوصية والسلوك الآمن (8 عبارات)، والتقييم الذاتي والمقترحات (2).</li>
+<li><b>رابط الاستبيان:</b> <span class="ltr">https://docs.google.com/forms/d/e/1FAIpQLSfLvshMcZ-7p_DGdtexU0czWCfZyadQX27zQQofU53FmRfKpQ/viewform</span></li>
+<li><b>أنواع المتغيرات:</b> متغيرات اسمية (الجنس، والتخصص، ونوع كلمة المرور، ومكان حفظها، والأسباب، والتصرف في المواقف)، ومتغيرات ترتيبية (المستوى، وتكرار كلمة المرور،
+وعدد مرات تغييرها، والتحقق بخطوتين، وعبارات ليكرت)، ومتغيرات كمية (ساعات الإنترنت، وعدد الحسابات، والتقييم الذاتي من 10، ودرجة الوعي العملي).</li>
+<li><b>درجة الوعي العملي:</b> متغير محسوب من 0 إلى 3، بدرجة لكل تصرف آمن في: موقف رسالة البنك المزيفة، وموقف طلب رمز التحقق، والتصرف عند اختراق الحساب.</li>
+<li><b>العينة وفترة جمع البيانات:</b> 21 استجابة من طلبة الجامعة، جُمعت إلكترونياً في 30 نوفمبر 2026م.</li>
+<li><b>المعالجة الإحصائية:</b> صُدّرت الاستجابات من Google Sheets بصيغة CSV، وحُسبت التكرارات والنسب المئوية، والمتوسط الحسابي، والوسيط، والانحراف المعياري،
+والجداول التقاطعية، ومعامل ارتباط الرتب لسبيرمان. واستُخدمت المخططات الدائرية للمتغيرات الاسمية قليلة الفئات، والأعمدة للمتغيرات الترتيبية والكمية،
+والأعمدة الأفقية المرتبة للفئات المتعددة، والأعمدة المكدسة لمقياس ليكرت.</li>
+</ul>
+
+<h2>رابعاً: خصائص عينة الدراسة</h2>
+<section class="fig"><h3><span class="fn">شكل 1</span> توزيع أفراد العينة حسب الجنس</h3>
+<div class="chart"><div class="donutwrap"><div class="donut" style="background:conic-gradient(#1f6f8b 0.00deg 274.29deg,#e0a43a 274.29deg 360.00deg)"><div class="hole">ن = 21</div></div>
+<div class="legend"><div class="lg"><span class="sw" style="background:#1f6f8b"></span>ذكر: <b>16</b> (76.2%)</div><div class="lg"><span class="sw" style="background:#e0a43a"></span>أنثى: <b>5</b> (23.8%)</div></div></div></div><div class="comment"><b>التحليل:</b> تتكون العينة من 16 طالباً (76.2%) و5 طالبات (23.8%). ويغلب الذكور على العينة، لذلك تُقرأ أي مقارنة بين الجنسين بحذر.</div></section>
+<section class="fig"><h3><span class="fn">شكل 2</span> توزيع أفراد العينة حسب المستوى الدراسي</h3>
+<div class="chart"><div class="vbars" style="height:230px"><div class="vcol"><div class="vval">1<br><small>4.8%</small></div>
+<div class="vb" style="height:11px"></div><div class="vlab">المستوى الأول</div></div><div class="vcol"><div class="vval">5<br><small>23.8%</small></div>
+<div class="vb" style="height:54px"></div><div class="vlab">المستوى الثاني</div></div><div class="vcol"><div class="vval">2<br><small>9.5%</small></div>
+<div class="vb" style="height:22px"></div><div class="vlab">المستوى الثالث</div></div><div class="vcol"><div class="vval">13<br><small>61.9%</small></div>
+<div class="vb top" style="height:140px"></div><div class="vlab">المستوى الرابع</div></div><div class="vcol"><div class="vval">0<br><small>0.0%</small></div>
+<div class="vb" style="height:0px"></div><div class="vlab">المستوى الخامس فأعلى</div></div></div></div><div class="comment"><b>التحليل:</b> يشكّل طلبة المستوى الرابع أغلبية العينة (61.9%)، يليهم المستوى الثاني (23.8%)، ثم الثالث (9.5%) والأول (4.8%)، ولم يشارك أحد من المستوى الخامس. فالعينة تميل إلى الطلاب المتقدمين دراسياً.</div></section>
+<section class="fig"><h3><span class="fn">شكل 3</span> توزيع أفراد العينة حسب التخصص</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">تقنية المعلومات</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">11 <small>(52.4%)</small></div></div><div class="hrow"><div class="hl">الأمن السيبراني</div><div class="track"><div class="bar" style="width:36.4%"></div></div>
+<div class="hv">4 <small>(19.0%)</small></div></div><div class="hrow"><div class="hl">العلوم الإدارية والمالية</div><div class="track"><div class="bar" style="width:18.2%"></div></div>
+<div class="hv">2 <small>(9.5%)</small></div></div><div class="hrow"><div class="hl">علوم الحاسوب</div><div class="track"><div class="bar" style="width:18.2%"></div></div>
+<div class="hv">2 <small>(9.5%)</small></div></div><div class="hrow"><div class="hl">نظم المعلومات</div><div class="track"><div class="bar" style="width:9.1%"></div></div>
+<div class="hv">1 <small>(4.8%)</small></div></div><div class="hrow"><div class="hl">الطب والعلوم الصحية</div><div class="track"><div class="bar" style="width:9.1%"></div></div>
+<div class="hv">1 <small>(4.8%)</small></div></div></div></div><div class="comment"><b>التحليل:</b> يمثّل طلبة تقنية المعلومات أكثر من نصف العينة (52.4%)، يليهم الأمن السيبراني (19.0%)، ثم العلوم الإدارية والمالية وعلوم الحاسوب (9.5% لكل منهما)، ثم نظم المعلومات والطب والعلوم الصحية. أي أن 85.7% من العينة من <b>تخصصات الحاسوب</b> (18 طالباً)، وهي فئة يُتوقع أن يكون وعيها السيبراني أعلى من غيرها.</div></section>
+<section class="fig"><h3><span class="fn">شكل 4</span> ساعات استخدام الإنترنت يومياً وعدد الحسابات الإلكترونية</h3>
+<div class="chart"><div class="tiles"><div class="tile"><div class="tv">6.14</div><div class="tl">متوسط ساعات الإنترنت يومياً</div></div><div class="tile"><div class="tv">5</div><div class="tl">الوسيط (ساعات)</div></div><div class="tile"><div class="tv">4.29</div><div class="tl">متوسط عدد الحسابات</div></div><div class="tile"><div class="tv">4</div><div class="tl">الوسيط (حسابات)</div></div></div><div class="vbars" style="height:200px"><div class="vcol"><div class="vval">6<br><small>28.6%</small></div>
+<div class="vb" style="height:94px"></div><div class="vlab">4 ساعات فأقل</div></div><div class="vcol"><div class="vval">7<br><small>33.3%</small></div>
+<div class="vb top" style="height:110px"></div><div class="vlab">5–6 ساعات</div></div><div class="vcol"><div class="vval">4<br><small>19.0%</small></div>
+<div class="vb" style="height:63px"></div><div class="vlab">7–8 ساعات</div></div><div class="vcol"><div class="vval">4<br><small>19.0%</small></div>
+<div class="vb" style="height:63px"></div><div class="vlab">9 ساعات فأكثر</div></div></div></div><div class="note">الأعمدة توضح توزيع الطلاب حسب ساعات استخدام الإنترنت يومياً.</div><div class="comment"><b>التحليل:</b> يستخدم الطالب الإنترنت في المتوسط 6.14 ساعة يومياً (الوسيط 5 ساعات)، ويستخدمه 38.1% منهم 7 ساعات فأكثر. ويملك الطالب في المتوسط 4.29 حساباً إلكترونياً (الوسيط 4). هذا الحضور الرقمي الكثيف يعني أن الطلاب معرّضون يومياً لمخاطر الاحتيال واختراق الحسابات، وهو ما يجعل الوعي السيبراني ضرورة وليس ترفاً.</div></section>
+<h2>خامساً: سلوكيات كلمات المرور وحماية الحسابات</h2>
+<section class="fig"><h3><span class="fn">شكل 5</span> استخدام نفس كلمة المرور لأكثر من حساب</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">لا، لكل حساب كلمة مرور مختلفة</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">11 <small>(52.4%)</small></div></div><div class="hrow"><div class="hl">نعم، لبعض الحسابات</div><div class="track"><div class="bar" style="width:54.5%"></div></div>
+<div class="hv">6 <small>(28.6%)</small></div></div><div class="hrow"><div class="hl">نعم، لمعظم الحسابات</div><div class="track"><div class="bar" style="width:36.4%;background:#c96a4a"></div></div>
+<div class="hv">4 <small>(19.0%)</small></div></div><div class="hrow"><div class="hl">نعم، لجميع الحسابات</div><div class="track"><div class="bar" style="width:0.0%;background:#c96a4a"></div></div>
+<div class="hv">0 <small>(0.0%)</small></div></div></div></div><div class="comment"><b>التحليل:</b> يستخدم 52.4% كلمة مرور مختلفة لكل حساب، بينما يكرر <b>47.6%</b> نفس كلمة المرور (28.6% لبعض الحسابات، و19.0% لمعظمها). وتكرار كلمة المرور من أخطر السلوكيات، لأن اختراق حساب واحد يفتح الطريق لاختراق بقية الحسابات.</div></section>
+<section class="fig"><h3><span class="fn">شكل 6</span> نوع كلمة المرور المستخدمة عادةً</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">حروف وأرقام</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">10 <small>(47.6%)</small></div></div><div class="hrow"><div class="hl">حروف وأرقام ورموز</div><div class="track"><div class="bar" style="width:70.0%"></div></div>
+<div class="hv">7 <small>(33.3%)</small></div></div><div class="hrow"><div class="hl">أرقام فقط</div><div class="track"><div class="bar" style="width:20.0%;background:#c96a4a"></div></div>
+<div class="hv">2 <small>(9.5%)</small></div></div><div class="hrow"><div class="hl">معلومات شخصية (مثل الاسم أو تاريخ الميلاد أو رقم الهاتف)</div><div class="track"><div class="bar" style="width:20.0%;background:#c96a4a"></div></div>
+<div class="hv">2 <small>(9.5%)</small></div></div></div></div><div class="note">الأعمدة باللون الأحمر تمثل السلوكيات الأكثر خطورة.</div><div class="comment"><b>التحليل:</b> يستخدم 47.6% كلمات مرور من حروف وأرقام، و33.3% فقط كلمات مرور قوية (حروف وأرقام ورموز). في المقابل يستخدم <b>19.0%</b> كلمات مرور ضعيفة جداً: أرقاماً فقط (9.5%) أو معلومات شخصية كالاسم وتاريخ الميلاد (9.5%)، وهي أسهل كلمات المرور تخميناً.</div></section>
+<section class="fig"><h3><span class="fn">شكل 7</span> عدد مرات تغيير كلمات المرور</h3>
+<div class="chart"><div class="vbars" style="height:230px"><div class="vcol"><div class="vval">5<br><small>23.8%</small></div>
+<div class="vb" style="height:88px"></div><div class="vlab">لم أغيّرها أبداً</div></div><div class="vcol"><div class="vval">8<br><small>38.1%</small></div>
+<div class="vb top" style="height:140px"></div><div class="vlab">عند الضرورة فقط</div></div><div class="vcol"><div class="vval">4<br><small>19.0%</small></div>
+<div class="vb" style="height:70px"></div><div class="vlab">مرة في السنة تقريباً</div></div><div class="vcol"><div class="vval">2<br><small>9.5%</small></div>
+<div class="vb" style="height:35px"></div><div class="vlab">كل بضعة أشهر</div></div><div class="vcol"><div class="vval">2<br><small>9.5%</small></div>
+<div class="vb" style="height:35px"></div><div class="vlab">شهرياً</div></div></div></div><div class="comment"><b>التحليل:</b> الإجابة الأكثر تكراراً «عند الضرورة فقط» (38.1%)، و23.8% لم يغيّروا كلمات مرورهم أبداً، أي أن <b>61.9%</b> لا يغيّرونها بشكل دوري. ولا يغيّرها كل بضعة أشهر أو شهرياً سوى 19.0%. فتغيير كلمة المرور سلوك «علاجي» عند الطلاب بعد المشكلة، وليس «وقائياً» قبلها.</div></section>
+<section class="fig"><h3><span class="fn">شكل 8</span> أماكن حفظ كلمات المرور (سؤال متعدد الإجابات)</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">أحفظها في ذاكرتي</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">12 <small>(57.1%)</small></div></div><div class="hrow"><div class="hl">في برنامج لإدارة كلمات المرور</div><div class="track"><div class="bar" style="width:41.7%"></div></div>
+<div class="hv">5 <small>(23.8%)</small></div></div><div class="hrow"><div class="hl">في ملاحظات الهاتف</div><div class="track"><div class="bar" style="width:33.3%;background:#c96a4a"></div></div>
+<div class="hv">4 <small>(19.0%)</small></div></div><div class="hrow"><div class="hl">أحفظها في المتصفح</div><div class="track"><div class="bar" style="width:16.7%"></div></div>
+<div class="hv">2 <small>(9.5%)</small></div></div><div class="hrow"><div class="hl">أكتبها في ورقة أو دفتر</div><div class="track"><div class="bar" style="width:16.7%;background:#c96a4a"></div></div>
+<div class="hv">2 <small>(9.5%)</small></div></div><div class="hrow"><div class="hl">أشاركها مع أشخاص أثق بهم</div><div class="track"><div class="bar" style="width:8.3%;background:#c96a4a"></div></div>
+<div class="hv">1 <small>(4.8%)</small></div></div></div></div><div class="note">النسب محسوبة من إجمالي عدد الطلاب (21)، ومجموعها يتجاوز 100% لأن الطالب يمكنه اختيار أكثر من إجابة.</div><div class="comment"><b>التحليل:</b> يعتمد 57.1% على الذاكرة، ويستخدم 23.8% برامج إدارة كلمات المرور، وهي الطريقة الأكثر أماناً. لكن 28.6% من الطلاب يحفظونها بطرق غير آمنة: في ملاحظات الهاتف (19.0%)، أو على ورق (9.5%)، أو يشاركونها مع آخرين (4.8%).</div></section>
+<section class="fig"><h3><span class="fn">شكل 9</span> تفعيل خاصية التحقق بخطوتين</h3>
+<div class="chart"><div class="donutwrap"><div class="donut" style="background:conic-gradient(#1f6f8b 0.00deg 120.00deg,#e0a43a 120.00deg 240.00deg,#9bb7c4 240.00deg 342.86deg,#c96a4a 342.86deg 360.00deg)"><div class="hole">ن = 21</div></div>
+<div class="legend"><div class="lg"><span class="sw" style="background:#1f6f8b"></span>نعم، في جميع حساباتي المهمة: <b>7</b> (33.3%)</div><div class="lg"><span class="sw" style="background:#e0a43a"></span>في بعض الحسابات فقط: <b>7</b> (33.3%)</div><div class="lg"><span class="sw" style="background:#9bb7c4"></span>لا أفعّلها: <b>6</b> (28.6%)</div><div class="lg"><span class="sw" style="background:#c96a4a"></span>لا أعرف ما هي: <b>1</b> (4.8%)</div></div></div></div><div class="comment"><b>التحليل:</b> يفعّل التحقق بخطوتين في جميع حساباته المهمة 33.3% فقط، و33.3% في بعض الحسابات، بينما لا يفعّله 28.6%، ولا يعرف ما هو 4.8%. أي أن ثلث الطلاب (33.3%) بلا هذه الحماية الأساسية إطلاقاً، رغم أنها تمنع أغلب حالات الاختراق حتى لو سُرقت كلمة المرور.</div></section>
+<section class="fig"><h3><span class="fn">شكل 10</span> السبب الرئيسي لعدم الالتزام الكامل بإجراءات الحماية</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">صعوبة تذكّر كلمات مرور كثيرة</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">8 <small>(38.1%)</small></div></div><div class="hrow"><div class="hl">أراها غير ضرورية لأن حساباتي ليست مهمة</div><div class="track"><div class="bar" style="width:62.5%"></div></div>
+<div class="hv">5 <small>(23.8%)</small></div></div><div class="hrow"><div class="hl">أثق بأن المنصات تحمي حساباتي</div><div class="track"><div class="bar" style="width:50.0%"></div></div>
+<div class="hv">4 <small>(19.0%)</small></div></div><div class="hrow"><div class="hl">تستغرق وقتاً وتسبب إزعاجاً</div><div class="track"><div class="bar" style="width:25.0%"></div></div>
+<div class="hv">2 <small>(9.5%)</small></div></div><div class="hrow"><div class="hl">لا شيء، ألتزم بها دائماً</div><div class="track"><div class="bar" style="width:12.5%"></div></div>
+<div class="hv">1 <small>(4.8%)</small></div></div><div class="hrow"><div class="hl">لا أعرف طريقة تفعيلها</div><div class="track"><div class="bar" style="width:12.5%"></div></div>
+<div class="hv">1 <small>(4.8%)</small></div></div></div></div><div class="comment"><b>التحليل:</b> يأتي «صعوبة تذكّر كلمات مرور كثيرة» أولاً (38.1%)، وهو ما يفسّر تكرار كلمات المرور. يليه «أراها غير ضرورية لأن حساباتي ليست مهمة» (23.8%)، ثم «الثقة بأن المنصات تحمي الحسابات» (19.0%). فـ42.9% من الطلاب يقلّلون من حجم الخطر، ولا يلتزم بالإجراءات دائماً سوى طالب واحد (4.8%).</div></section>
+<h2>سادساً: الوعي بالهندسة الاجتماعية والاحتيال الإلكتروني</h2>
+<section class="fig"><h3><span class="fn">شكل 11</span> معرفة مصطلح «الهندسة الاجتماعية»</h3>
+<div class="chart"><div class="donutwrap"><div class="donut" style="background:conic-gradient(#1f6f8b 0.00deg 102.86deg,#e0a43a 102.86deg 308.57deg,#9bb7c4 308.57deg 360.00deg)"><div class="hole">ن = 21</div></div>
+<div class="legend"><div class="lg"><span class="sw" style="background:#1f6f8b"></span>نعم، وأعرف معناه: <b>6</b> (28.6%)</div><div class="lg"><span class="sw" style="background:#e0a43a"></span>سمعت به، لكن لا أعرف معناه بدقة: <b>12</b> (57.1%)</div><div class="lg"><span class="sw" style="background:#9bb7c4"></span>لم أسمع به: <b>3</b> (14.3%)</div></div></div></div><div class="comment"><b>التحليل:</b> يعرف معنى المصطلح بدقة 28.6% فقط، بينما سمع به 57.1% دون أن يعرفوا معناه، و14.3% لم يسمعوا به أصلاً. أي أن 71.4% من العينة، وأغلبها من تخصصات الحاسوب، لا يعرفون بدقة أحد أكثر أساليب الاحتيال انتشاراً، وهو التلاعب النفسي بالضحية لدفعها إلى كشف معلوماتها.</div></section>
+<section class="fig"><h3><span class="fn">شكل 12</span> الموقف 1: رسالة مزيفة من «البنك» تطلب الضغط على رابط</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">أضغط على الرابط وأحدّث بياناتي</div><div class="track"><div class="bar" style="width:62.5%;background:#c96a4a"></div></div>
+<div class="hv">5 <small>(23.8%)</small></div></div><div class="hrow"><div class="hl">أضغط على الرابط لأرى ما فيه فقط</div><div class="track"><div class="bar top" style="width:100.0%;background:#c96a4a"></div></div>
+<div class="hv">8 <small>(38.1%)</small></div></div><div class="hrow"><div class="hl">أتجاهل الرسالة وأحذفها</div><div class="track"><div class="bar" style="width:62.5%"></div></div>
+<div class="hv">5 <small>(23.8%)</small></div></div><div class="hrow"><div class="hl">أتواصل مع البنك عبر رقمه الرسمي للتأكد</div><div class="track"><div class="bar" style="width:37.5%"></div></div>
+<div class="hv">3 <small>(14.3%)</small></div></div></div></div><div class="note">الأعمدة باللون الأحمر تصرفات خاطئة، والزرقاء تصرفات آمنة.</div><div class="comment"><b>التحليل:</b> هذه أخطر نتيجة في الدراسة: <b>61.9%</b> من الطلاب سيضغطون على الرابط الاحتيالي، منهم 23.8% سيُدخلون بياناتهم البنكية فعلاً، و38.1% «ليروا ما فيه فقط». والضغط على الرابط وحده قد يكفي لتثبيت برمجيات خبيثة أو كشف بيانات الجهاز. ولم يتصرف التصرف الأمثل، وهو التواصل مع البنك عبر رقمه الرسمي، سوى 14.3%.</div></section>
+<section class="fig"><h3><span class="fn">شكل 13</span> الموقف 2: متصل يدّعي أنه من شركة الاتصالات ويطلب رمز التحقق</h3>
+<div class="chart"><div class="donutwrap"><div class="donut" style="background:conic-gradient(#1f6f8b 0.00deg 222.86deg,#e0a43a 222.86deg 308.57deg,#9bb7c4 308.57deg 360.00deg)"><div class="hole">ن = 21</div></div>
+<div class="legend"><div class="lg"><span class="sw" style="background:#1f6f8b"></span>أرفض إعطاءه الرمز وأغلق المكالمة: <b>13</b> (61.9%)</div><div class="lg"><span class="sw" style="background:#e0a43a"></span>أسأله بعض الأسئلة للتأكد ثم أعطيه الرمز: <b>5</b> (23.8%)</div><div class="lg"><span class="sw" style="background:#9bb7c4"></span>أعطيه الرمز: <b>3</b> (14.3%)</div></div></div></div><div class="comment"><b>التحليل:</b> كان أداء الطلاب هنا أفضل: 61.9% سيرفضون إعطاء الرمز. لكن <b>38.1%</b> سيعطونه، إما مباشرة (14.3%) أو بعد «التأكد» بأسئلة (23.8%). والخيار الأخير خطير لأن المحتال المحترف يجيب عن الأسئلة بثقة. فرمز التحقق لا يُعطى لأي أحد مهما كانت صفته، لأنه مفتاح الحساب.</div></section>
+<section class="fig"><h3><span class="fn">شكل 14</span> علامات الرسالة الاحتيالية التي يعرفها الطلاب (سؤال متعدد الإجابات)</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">طلب معلومات شخصية أو كلمة مرور أو رمز تحقق</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">8 <small>(38.1%)</small></div></div><div class="hrow"><div class="hl">رابط غريب أو مختصر</div><div class="track"><div class="bar" style="width:75.0%"></div></div>
+<div class="hv">6 <small>(28.6%)</small></div></div><div class="hrow"><div class="hl">مرسل غير معروف</div><div class="track"><div class="bar" style="width:37.5%"></div></div>
+<div class="hv">3 <small>(14.3%)</small></div></div><div class="hrow"><div class="hl">أخطاء إملائية ولغوية</div><div class="track"><div class="bar" style="width:37.5%"></div></div>
+<div class="hv">3 <small>(14.3%)</small></div></div><div class="hrow"><div class="hl">الاستعجال والتهديد (مثل: سيُغلق حسابك خلال ساعة)</div><div class="track"><div class="bar" style="width:37.5%"></div></div>
+<div class="hv">3 <small>(14.3%)</small></div></div><div class="hrow"><div class="hl">جائزة أو عرض مغرٍ غير متوقع</div><div class="track"><div class="bar" style="width:25.0%"></div></div>
+<div class="hv">2 <small>(9.5%)</small></div></div></div></div><div class="note">جميع الخيارات الستة علامات صحيحة للاحتيال. النسب محسوبة من إجمالي عدد الطلاب (21).</div><div class="comment"><b>التحليل:</b> أكثر علامة معروفة هي «طلب معلومات شخصية أو كلمة مرور أو رمز تحقق» (38.1%)، ثم «الرابط الغريب أو المختصر» (28.6%)، وبقية العلامات لم يذكرها إلا 9.5% إلى 14.3%. واللافت أن الطالب اختار في المتوسط <b>علامة واحدة تقريباً (1.19)</b> من أصل 6 علامات صحيحة، أي أن معرفة الطلاب بعلامات الاحتيال محدودة وغير شاملة.</div></section>
+<section class="fig"><h3><span class="fn">شكل 15</span> التعرّض لمحاولة احتيال أو اختراق حساب</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">نعم، تعرّضت أنا</div><div class="track"><div class="bar" style="width:66.7%"></div></div>
+<div class="hv">4 <small>(19.0%)</small></div></div><div class="hrow"><div class="hl">نعم، أنا وأحد معارفي</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">6 <small>(28.6%)</small></div></div><div class="hrow"><div class="hl">نعم، أحد معارفي</div><div class="track"><div class="bar" style="width:83.3%"></div></div>
+<div class="hv">5 <small>(23.8%)</small></div></div><div class="hrow"><div class="hl">لا</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">6 <small>(28.6%)</small></div></div></div></div><div class="comment"><b>التحليل:</b> تعرّض 47.6% من الطلاب أنفسهم لمحاولة احتيال أو اختراق (19.0% هم فقط، و28.6% هم وأحد معارفهم)، و23.8% أفادوا بتعرّض أحد معارفهم. أي أن <b>71.4%</b> عاشوا التجربة بشكل مباشر أو قريب، مما يؤكد أن الاحتيال الإلكتروني خطر واقعي في محيط الطلاب.</div></section>
+<section class="fig"><h3><span class="fn">شكل 16</span> أول إجراء عند اختراق الحساب</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">أغيّر كلمة المرور فوراً وأسجّل الخروج من الأجهزة الأخرى</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">11 <small>(52.4%)</small></div></div><div class="hrow"><div class="hl">أبلغ المنصة أو الجهات المختصة</div><div class="track"><div class="bar" style="width:27.3%"></div></div>
+<div class="hv">3 <small>(14.3%)</small></div></div><div class="hrow"><div class="hl">أنشئ حساباً جديداً وأترك القديم</div><div class="track"><div class="bar" style="width:54.5%;background:#c96a4a"></div></div>
+<div class="hv">6 <small>(28.6%)</small></div></div><div class="hrow"><div class="hl">لا أعرف ماذا أفعل</div><div class="track"><div class="bar" style="width:9.1%;background:#c96a4a"></div></div>
+<div class="hv">1 <small>(4.8%)</small></div></div></div></div><div class="comment"><b>التحليل:</b> يعرف 66.7% التصرف الصحيح: تغيير كلمة المرور فوراً (52.4%) أو إبلاغ المنصة (14.3%). لكن <b>28.6%</b> سيتركون الحساب المخترق وينشئون حساباً جديداً، وهذا خطأ شائع، لأن الحساب المتروك يبقى بيد المخترق يستخدمه في الاحتيال على معارف صاحبه.</div></section>
+<section class="fig"><h3><span class="fn">شكل 17</span> تلقّي توعية أو تدريب في الأمن السيبراني</h3>
+<div class="chart"><div class="hbars"><div class="hrow"><div class="hl">نعم، ضمن مقرر دراسي</div><div class="track"><div class="bar top" style="width:100.0%"></div></div>
+<div class="hv">8 <small>(38.1%)</small></div></div><div class="hrow"><div class="hl">نعم، دورة أو ورشة عمل</div><div class="track"><div class="bar" style="width:87.5%"></div></div>
+<div class="hv">7 <small>(33.3%)</small></div></div><div class="hrow"><div class="hl">تعلّمت ذاتياً من الإنترنت</div><div class="track"><div class="bar" style="width:62.5%"></div></div>
+<div class="hv">5 <small>(23.8%)</small></div></div><div class="hrow"><div class="hl">لا</div><div class="track"><div class="bar" style="width:12.5%"></div></div>
+<div class="hv">1 <small>(4.8%)</small></div></div></div></div><div class="comment"><b>التحليل:</b> تلقّى 71.4% توعية رسمية: ضمن مقرر دراسي (38.1%) أو دورة وورشة عمل (33.3%)، وتعلّم 23.8% ذاتياً، ولم يتلقَّ أي توعية سوى طالب واحد. أي أن العينة «متدربة» نظرياً، ومع ذلك جاءت نتائج المواقف العملية ضعيفة، وهو ما سنحلله في القسم التالي.</div></section>
+<h2>سابعاً: درجة الوعي العملي مقارنةً بالثقة الذاتية</h2>
+<p>لقياس الوعي <b>الفعلي</b> وليس المُعلَن، حُسبت لكل طالب <b>درجة وعي عملي من 0 إلى 3</b>، بإعطاء درجة واحدة لكل تصرف آمن في: موقف رسالة البنك (س13)، وموقف رمز التحقق (س14)، والتصرف عند الاختراق (س17). ثم قورنت هذه الدرجة بثقة الطالب في نفسه.</p>
+<section class="fig"><h3><span class="fn">شكل 18</span> توزيع درجة الوعي العملي (من 0 إلى 3)</h3>
+<div class="chart"><div class="tiles"><div class="tile"><div class="tv">1.67</div><div class="tl">متوسط الدرجة من 3</div></div><div class="tile"><div class="tv">5 من 21</div><div class="tl">تصرفوا بأمان في المواقف الثلاثة</div></div><div class="tile"><div class="tv">9 من 21</div><div class="tl">تصرفوا بأمان في موقف واحد أو أقل</div></div></div><div class="vbars" style="height:200px"><div class="vcol"><div class="vval">3<br><small>14.3%</small></div>
+<div class="vb" style="height:47px"></div><div class="vlab">0 من 3</div></div><div class="vcol"><div class="vval">6<br><small>28.6%</small></div>
+<div class="vb" style="height:94px"></div><div class="vlab">1 من 3</div></div><div class="vcol"><div class="vval">7<br><small>33.3%</small></div>
+<div class="vb top" style="height:110px"></div><div class="vlab">2 من 3</div></div><div class="vcol"><div class="vval">5<br><small>23.8%</small></div>
+<div class="vb" style="height:79px"></div><div class="vlab">3 من 3</div></div></div></div><div class="comment"><b>التحليل:</b> بلغ متوسط درجة الوعي العملي 1.67 من 3 فقط (55.6%). ولم يتصرف بأمان في المواقف الثلاثة سوى <b>5 طلاب (23.8%)</b>، بينما تصرف 9 طلاب (42.9%) بأمان في موقف واحد أو لم يتصرفوا بأمان في أي موقف. أي أن الوعي العملي متوسط إلى ضعيف.</div></section>
+<section class="fig"><h3><span class="fn">شكل 19</span> الفجوة بين ما يقوله الطلاب عن أنفسهم وما يفعلونه في المواقف العملية</h3>
+<div class="chart"><div class="hbars"><div class="hrow" style="grid-template-columns:40% 1fr 130px"><div class="hl">يقولون: «أتحقق من الرابط قبل الضغط عليه»، لكنهم ضغطوا على رابط البنك المزيف</div><div class="track"><div class="bar top" style="width:76.9%;background:#c96a4a"></div></div>
+<div class="hv">76.9% <small>(10 من 13)</small></div></div><div class="hrow" style="grid-template-columns:40% 1fr 130px"><div class="hl">يقولون: «أثق بقدرتي على اكتشاف الاحتيال»، لكنهم ضغطوا على رابط البنك المزيف</div><div class="track"><div class="bar top" style="width:62.5%;background:#c96a4a"></div></div>
+<div class="hv">62.5% <small>(10 من 16)</small></div></div><div class="hrow" style="grid-template-columns:40% 1fr 130px"><div class="hl">يقولون: «أثق بقدرتي على اكتشاف الاحتيال»، لكنهم أعطوا رمز التحقق للمتصل</div><div class="track"><div class="bar top" style="width:37.5%;background:#e0a43a"></div></div>
+<div class="hv">37.5% <small>(6 من 16)</small></div></div><div class="hrow" style="grid-template-columns:40% 1fr 130px"><div class="hl">يقولون: «أثق بقدرتي على اكتشاف الاحتيال»، وتصرفوا بأمان في المواقف الثلاثة</div><div class="track"><div class="bar top" style="width:18.8%;background:#1f6f8b"></div></div>
+<div class="hv">18.8% <small>(3 من 16)</small></div></div></div></div><div class="comment"><b>التحليل:</b> هذه <b>النتيجة الجوهرية</b> في الدراسة: من بين 13 طالباً قالوا إنهم يتحققون من الروابط قبل الضغط عليها، <b>10 طلاب (76.9%)</b> ضغطوا على رابط البنك المزيف. ومن بين 16 طالباً (76.2% من العينة) واثقين من قدرتهم على اكتشاف الاحتيال، ضغط 62.5% على الرابط، وأعطى 37.5% رمز التحقق، ولم يتصرف بأمان في المواقف الثلاثة سوى 18.8%. فالطلاب يعانون من <b>ثقة زائدة</b> لا يسندها سلوك فعلي، وهذه الثقة الزائدة بحد ذاتها ثغرة يستغلها المحتالون.</div></section>
+<section class="fig"><h3><span class="fn">شكل 20</span> درجة الوعي العملي حسب التقييم الذاتي للوعي وحسب الثقة في اكتشاف الاحتيال</h3>
+<div class="chart"><div class="sub">حسب تقييم الطالب لوعيه (س27، من 10)</div><table class="tbl"><tr><th>التقييم الذاتي</th><th>العدد</th><th>متوسط درجة الوعي العملي (من 3)</th><th>عدد الحاصلين على 3 من 3</th></tr><tr><td>مرتفع (7–10)</td><td>8</td><td>2.12</td><td>5</td></tr><tr><td>متوسط (5–6)</td><td>6</td><td>1.50</td><td>0</td></tr><tr><td>منخفض (1–4)</td><td>7</td><td>1.29</td><td>0</td></tr></table><div class="sub" style="margin-top:8px">حسب عبارة «أثق بقدرتي على اكتشاف محاولات الاحتيال» (س25)</div><table class="tbl"><tr><th>درجة الموافقة</th><th>العدد</th><th>متوسط درجة الوعي العملي (من 3)</th><th>عدد الحاصلين على 3 من 3</th></tr><tr><td>موافق بشدة</td><td>7</td><td>1.71</td><td>1</td></tr><tr><td>موافق</td><td>9</td><td>1.67</td><td>2</td></tr><tr><td>محايد أو غير موافق</td><td>5</td><td>1.60</td><td>2</td></tr></table></div><div class="comment"><b>التحليل:</b> يرتبط التقييم العام للوعي بالدرجة العملية ارتباطاً طردياً ضعيفاً (0.39): أصحاب التقييم المرتفع حصلوا على 2.12 في المتوسط، وجميع الحاصلين على الدرجة الكاملة قيّموا أنفسهم بـ 7 فأكثر. أما الثقة في اكتشاف الاحتيال فلا علاقة لها إطلاقاً بالسلوك الفعلي (0.03): الموافقون بشدة حصلوا على 1.71، وهي نفس درجة غيرهم تقريباً. أي أن الطالب يقدّر مستوى معرفته العامة بشكل مقبول، لكنه يبالغ في تقدير قدرته على كشف الاحتيال في المواقف الحقيقية.</div></section>
+<h2>ثامناً: الخصوصية الرقمية والسلوك الآمن (مقياس ليكرت)</h2>
+<section class="fig"><h3><span class="fn">شكل 21</span> توزيع إجابات عبارات الخصوصية والسلوك الآمن</h3>
+<div class="chart"><div class="glegend"><span class="sw" style="background:#1f6f8b"></span>أوافق بشدة<span class="sw" style="background:#8fb8cc"></span>أوافق<span class="sw" style="background:#d9d9d9"></span>محايد<span class="sw" style="background:#e3a08c"></span>لا أوافق<span class="sw" style="background:#b5523b"></span>لا أوافق بشدة</div><div class="likert"><div class="lrow"><div class="ll">19. أقرأ الأذونات التي يطلبها التطبيق قبل تثبيته على هاتفي</div><div class="lbar"><div class="seg" style="width:19.05%;background:#1f6f8b">4</div><div class="seg" style="width:66.67%;background:#8fb8cc">14</div><div class="seg" style="width:9.52%;background:#d9d9d9">2</div><div class="seg" style="width:4.76%;background:#e3a08c">1</div><div class="seg" style="width:0.00%;background:#b5523b"></div></div><div class="lm">4.00</div></div><div class="lrow"><div class="ll">20. أتجنب نشر معلوماتي الشخصية (رقم الهاتف، الموقع، الصور الخاصة) على وسائل التواصل</div><div class="lbar"><div class="seg" style="width:38.10%;background:#1f6f8b">8</div><div class="seg" style="width:23.81%;background:#8fb8cc">5</div><div class="seg" style="width:23.81%;background:#d9d9d9">5</div><div class="seg" style="width:14.29%;background:#e3a08c">3</div><div class="seg" style="width:0.00%;background:#b5523b"></div></div><div class="lm">3.86</div></div><div class="lrow"><div class="ll">21. أتحقق من الرابط قبل الضغط عليه</div><div class="lbar"><div class="seg" style="width:28.57%;background:#1f6f8b">6</div><div class="seg" style="width:33.33%;background:#8fb8cc">7</div><div class="seg" style="width:38.10%;background:#d9d9d9">8</div><div class="seg" style="width:0.00%;background:#e3a08c"></div><div class="seg" style="width:0.00%;background:#b5523b"></div></div><div class="lm">3.90</div></div><div class="lrow"><div class="ll">22. أتجنب الدخول إلى حساباتي المهمة عبر شبكات Wi-Fi العامة</div><div class="lbar"><div class="seg" style="width:23.81%;background:#1f6f8b">5</div><div class="seg" style="width:42.86%;background:#8fb8cc">9</div><div class="seg" style="width:23.81%;background:#d9d9d9">5</div><div class="seg" style="width:9.52%;background:#e3a08c">2</div><div class="seg" style="width:0.00%;background:#b5523b"></div></div><div class="lm">3.81</div></div><div class="lrow"><div class="ll">23. أحدّث نظام هاتفي وتطبيقاته باستمرار</div><div class="lbar"><div class="seg" style="width:19.05%;background:#1f6f8b">4</div><div class="seg" style="width:47.62%;background:#8fb8cc">10</div><div class="seg" style="width:14.29%;background:#d9d9d9">3</div><div class="seg" style="width:19.05%;background:#e3a08c">4</div><div class="seg" style="width:0.00%;background:#b5523b"></div></div><div class="lm">3.67</div></div><div class="lrow"><div class="ll">24. أشعر بالقلق على خصوصية بياناتي على الإنترنت</div><div class="lbar"><div class="seg" style="width:4.76%;background:#1f6f8b">1</div><div class="seg" style="width:66.67%;background:#8fb8cc">14</div><div class="seg" style="width:19.05%;background:#d9d9d9">4</div><div class="seg" style="width:9.52%;background:#e3a08c">2</div><div class="seg" style="width:0.00%;background:#b5523b"></div></div><div class="lm">3.67</div></div><div class="lrow"><div class="ll">25. أثق بقدرتي على اكتشاف محاولات الاحتيال الإلكتروني</div><div class="lbar"><div class="seg" style="width:33.33%;background:#1f6f8b">7</div><div class="seg" style="width:42.86%;background:#8fb8cc">9</div><div class="seg" style="width:14.29%;background:#d9d9d9">3</div><div class="seg" style="width:9.52%;background:#e3a08c">2</div><div class="seg" style="width:0.00%;background:#b5523b"></div></div><div class="lm">4.00</div></div><div class="lrow"><div class="ll">26. أرى أن الجامعة يجب أن تقدّم توعية في الأمن السيبراني لجميع الطلاب</div><div class="lbar"><div class="seg" style="width:23.81%;background:#1f6f8b">5</div><div class="seg" style="width:57.14%;background:#8fb8cc">12</div><div class="seg" style="width:14.29%;background:#d9d9d9">3</div><div class="seg" style="width:4.76%;background:#e3a08c">1</div><div class="seg" style="width:0.00%;background:#b5523b"></div></div><div class="lm">4.00</div></div></div></div><div class="comment"><b>التحليل:</b> يغلب اللون الأزرق (الموافقة) على جميع العبارات، فالطلاب يصفون سلوكهم الرقمي بأنه آمن. لكن عبارة «أتحقق من الرابط قبل الضغط عليه» فيها 8 طلاب محايدين، وعبارة «أحدّث نظام هاتفي وتطبيقاته» فيها أعلى نسبة رفض (4 طلاب). ويجب قراءة هذه الإجابات مع نتائج المواقف العملية، لأنها <b>تصف ما يعتقده الطالب عن نفسه</b>.</div></section>
+<section class="fig"><h3><span class="fn">شكل 22</span> ترتيب عبارات المقياس حسب المتوسط الحسابي</h3>
+<div class="chart"><table class="tbl lik"><tr><th>الترتيب</th><th>رقم</th><th>العبارة</th><th>المتوسط</th><th>الانحراف المعياري</th><th>الدرجة</th></tr><tr><td>1</td><td>19</td><td class="tx">أقرأ الأذونات التي يطلبها التطبيق قبل تثبيته على هاتفي</td><td>4.00</td><td>0.71</td><td>مرتفعة</td></tr><tr><td>2</td><td>26</td><td class="tx">أرى أن الجامعة يجب أن تقدّم توعية في الأمن السيبراني لجميع الطلاب</td><td>4.00</td><td>0.77</td><td>مرتفعة</td></tr><tr><td>3</td><td>25</td><td class="tx">أثق بقدرتي على اكتشاف محاولات الاحتيال الإلكتروني</td><td>4.00</td><td>0.95</td><td>مرتفعة</td></tr><tr><td>4</td><td>21</td><td class="tx">أتحقق من الرابط قبل الضغط عليه</td><td>3.90</td><td>0.83</td><td>مرتفعة</td></tr><tr><td>5</td><td>20</td><td class="tx">أتجنب نشر معلوماتي الشخصية (رقم الهاتف، الموقع، الصور الخاصة) على وسائل التواصل</td><td>3.86</td><td>1.11</td><td>مرتفعة</td></tr><tr><td>6</td><td>22</td><td class="tx">أتجنب الدخول إلى حساباتي المهمة عبر شبكات Wi-Fi العامة</td><td>3.81</td><td>0.93</td><td>مرتفعة</td></tr><tr><td>7</td><td>24</td><td class="tx">أشعر بالقلق على خصوصية بياناتي على الإنترنت</td><td>3.67</td><td>0.73</td><td>مرتفعة</td></tr><tr><td>8</td><td>23</td><td class="tx">أحدّث نظام هاتفي وتطبيقاته باستمرار</td><td>3.67</td><td>1.02</td><td>مرتفعة</td></tr>
+<tr class="tot"><td colspan="3">محور السلوك الآمن (العبارات 19–23)</td><td>3.85</td><td></td><td>مرتفعة</td></tr>
+<tr class="tot"><td colspan="3">محور الاتجاهات (العبارات 24–26)</td><td>3.89</td><td></td><td>مرتفعة</td></tr>
+<tr class="tot"><td colspan="3">المتوسط العام لجميع العبارات</td><td>3.86</td><td></td><td>مرتفعة</td></tr></table></div><div class="note">المقياس: 5 = أوافق بشدة، 1 = لا أوافق بشدة. مفتاح التفسير (طول الفئة 0.8): 1.00–1.80 منخفضة جداً، 1.81–2.60 منخفضة، 2.61–3.40 متوسطة، 3.41–4.20 مرتفعة، 4.21–5.00 مرتفعة جداً.</div><div class="comment"><b>التحليل:</b> بلغ المتوسط العام 3.86 بدرجة «مرتفعة»، وجاءت جميع العبارات بدرجة مرتفعة. وتصدّرت عبارات: قراءة أذونات التطبيقات، وضرورة التوعية الجامعية، والثقة في كشف الاحتيال (4.00 لكل منها)، وجاءت في المرتبة الأخيرة عبارتا تحديث الهاتف والقلق على الخصوصية (3.67). واللافت أن عبارة «أتحقق من الرابط» حصلت على 3.90 (مرتفعة)، بينما ضغط 61.9% على رابط احتيالي في الموقف العملي. كما أن اتفاق الطلاب على ضرورة التوعية الجامعية (4.00) يعني أنهم يشعرون بالحاجة إليها رغم ثقتهم في أنفسهم.</div></section>
+<h2>تاسعاً: التقييم الذاتي والعلاقات بين المتغيرات</h2>
+<section class="fig"><h3><span class="fn">شكل 23</span> تقييم الطالب لمستوى وعيه بالأمن السيبراني (من 1 إلى 10)</h3>
+<div class="chart"><div class="tiles"><div class="tile"><div class="tv">5.14</div><div class="tl">المتوسط من 10</div></div><div class="tile"><div class="tv">5</div><div class="tl">الوسيط</div></div><div class="tile"><div class="tv">2.50</div><div class="tl">الانحراف المعياري</div></div></div><div class="vbars" style="height:200px"><div class="vcol"><div class="vval">3<br><small>14.3%</small></div>
+<div class="vb" style="height:82px"></div><div class="vlab">1</div></div><div class="vcol"><div class="vval">0<br><small>0.0%</small></div>
+<div class="vb" style="height:0px"></div><div class="vlab">2</div></div><div class="vcol"><div class="vval">4<br><small>19.0%</small></div>
+<div class="vb top" style="height:110px"></div><div class="vlab">3</div></div><div class="vcol"><div class="vval">0<br><small>0.0%</small></div>
+<div class="vb" style="height:0px"></div><div class="vlab">4</div></div><div class="vcol"><div class="vval">4<br><small>19.0%</small></div>
+<div class="vb top" style="height:110px"></div><div class="vlab">5</div></div><div class="vcol"><div class="vval">2<br><small>9.5%</small></div>
+<div class="vb" style="height:55px"></div><div class="vlab">6</div></div><div class="vcol"><div class="vval">4<br><small>19.0%</small></div>
+<div class="vb top" style="height:110px"></div><div class="vlab">7</div></div><div class="vcol"><div class="vval">3<br><small>14.3%</small></div>
+<div class="vb" style="height:82px"></div><div class="vlab">8</div></div><div class="vcol"><div class="vval">1<br><small>4.8%</small></div>
+<div class="vb" style="height:28px"></div><div class="vlab">9</div></div><div class="vcol"><div class="vval">0<br><small>0.0%</small></div>
+<div class="vb" style="height:0px"></div><div class="vlab">10</div></div></div></div><div class="comment"><b>التحليل:</b> بلغ متوسط التقييم الذاتي 5.14 من 10 (الوسيط 5)، مع تباين كبير (الانحراف المعياري 2.50): 38.1% قيّموا وعيهم بـ 7 فأكثر، و33.3% بـ 4 فأقل، ولم يمنح أحد نفسه 10. والمفارقة أن تقييم الطلاب لوعيهم العام متواضع (5.14)، بينما ثقتهم في كشف الاحتيال مرتفعة (4.00 من 5).</div></section>
+<section class="fig"><h3><span class="fn">شكل 24</span> درجة الوعي العملي حسب التدريب والتخصص</h3>
+<div class="chart"><table class="tbl"><tr><th>المجموعة</th><th>العدد</th><th>متوسط درجة الوعي العملي (من 3)</th><th>متوسط التقييم الذاتي (من 10)</th></tr><tr><td>تلقّي تدريب رسمي (مقرر أو دورة)</td><td>15</td><td>1.93</td><td>5.40</td></tr><tr><td>تعلّم ذاتي أو بلا تدريب</td><td>6</td><td>1.00</td><td>4.50</td></tr><tr><td>تخصصات الحاسوب</td><td>18</td><td>1.78</td><td>5.50</td></tr><tr><td>تخصصات أخرى</td><td>3</td><td>1.00</td><td>3.00</td></tr></table></div><div class="note">مجموعتا «التعلّم الذاتي» (6 طلاب) و«التخصصات الأخرى» (3 طلاب) صغيرتان، فتُقرأ نتائجهما بحذر.</div><div class="comment"><b>التحليل:</b> من تلقّوا <b>تدريباً رسمياً</b> (مقرراً أو دورة) حصلوا على 1.93 من 3، مقابل 1.00 فقط لمن تعلّموا ذاتياً، أي ضعف الدرجة تقريباً. وهذا يدل على أن التدريب المنظّم أنفع من التعلّم الذاتي العشوائي من الإنترنت. كما حصل طلاب تخصصات الحاسوب على 1.78 مقابل 1.00 لغيرهم، لكن عدد طلاب التخصصات الأخرى صغير جداً (3 طلاب) فلا يمكن الاعتماد على هذه المقارنة.</div></section>
+<section class="fig"><h3><span class="fn">شكل 25</span> ملخص معاملات الارتباط (سبيرمان) بين متغيرات الدراسة</h3>
+<div class="chart"><table class="tbl"><tr><th>العلاقة</th><th>معامل الارتباط</th><th>ن</th><th>قوة العلاقة واتجاهها</th></tr><tr><td><span style="display:block;text-align:right">التحقق بخطوتين × استخدام كلمة مرور مختلفة لكل حساب</span></td><td>0.71</td><td>21</td><td>قوية طردية</td></tr><tr><td><span style="display:block;text-align:right">درجة الوعي العملي × التقييم الذاتي للوعي</span></td><td>0.39</td><td>21</td><td>ضعيفة طردية</td></tr><tr><td><span style="display:block;text-align:right">درجة الوعي العملي × التدريب الرسمي</span></td><td>0.39</td><td>21</td><td>ضعيفة طردية</td></tr><tr><td><span style="display:block;text-align:right">درجة الوعي العملي × معرفة مصطلح الهندسة الاجتماعية</span></td><td>0.09</td><td>21</td><td>لا توجد علاقة تُذكر</td></tr><tr><td><span style="display:block;text-align:right">درجة الوعي العملي × تفعيل التحقق بخطوتين</span></td><td>0.06</td><td>21</td><td>لا توجد علاقة تُذكر</td></tr><tr><td><span style="display:block;text-align:right">درجة الوعي العملي × الثقة في اكتشاف الاحتيال</span></td><td>0.03</td><td>21</td><td>لا توجد علاقة تُذكر</td></tr><tr><td><span style="display:block;text-align:right">درجة الوعي العملي × ساعات استخدام الإنترنت</span></td><td>-0.02</td><td>21</td><td>لا توجد علاقة تُذكر</td></tr></table></div><div class="note">تفسير قوة الارتباط: أقل من 0.10 لا توجد علاقة تُذكر، 0.10–0.19 ضعيفة جداً، 0.20–0.39 ضعيفة، 0.40–0.59 متوسطة، 0.60 فأكثر قوية.</div><div class="comment"><b>التحليل:</b> أقوى علاقة هي بين تفعيل التحقق بخطوتين واستخدام كلمة مرور مختلفة لكل حساب (0.71، قوية)، أي أن <b>السلوكيات الآمنة تأتي معاً</b>: من يهتم بحماية حساباته يطبّق أكثر من إجراء، والعكس صحيح. فمن بين 11 طالباً يستخدمون كلمات مرور مختلفة، يفعّل 6 التحقق بخطوتين في جميع حساباتهم، مقابل طالب واحد فقط من 10 يكررون كلمات المرور. وترتبط درجة الوعي العملي طردياً بالتدريب الرسمي وبالتقييم الذاتي (0.39 لكل منهما). أما معرفة المصطلحات، وساعات استخدام الإنترنت، والثقة في كشف الاحتيال، فلا علاقة لها بالسلوك الفعلي. أي أن كثرة استخدام الإنترنت لا تصنع وعياً، والتدريب المنظّم هو ما يصنعه.</div></section>
+<h2>عاشراً: مقترحات الطلاب</h2>
+<section class="fig"><h3><span class="fn">شكل 26</span> مقترحات الطلاب لرفع الوعي بالأمن السيبراني (سؤال مفتوح)</h3>
+<div class="chart"><table class="tbl"><tr><th>المقترح</th></tr><tr><td>تطبيق عملي ومحاكاة للتهديدات</td></tr><tr><td>توعية بالخصوصية والآثار القانونية</td></tr><tr><td>البدء بتدريب عملي قصير ومباشر يركّز على العادات اليومية</td></tr><tr><td>تدريب الطلبة على إنشاء كلمات مرور فريدة لكل حساب</td></tr></table><div class="note">أجاب 4 طلاب من 21 عن هذا السؤال الاختياري.</div></div><div class="comment"><b>التحليل:</b> رغم قلة الإجابات، جاءت المقترحات كلها جادة ومتسقة، وتتفق على <b>التدريب العملي</b>: محاكاة التهديدات، وتدريب قصير ومباشر على العادات اليومية، والتدريب على إنشاء كلمة مرور فريدة لكل حساب، إضافة إلى التوعية بالخصوصية والآثار القانونية. وهي تتطابق تماماً مع نتيجة الدراسة: المشكلة ليست في المعرفة النظرية، بل في التطبيق العملي.</div></section>
+
+<h2>حادي عشر: أهم النتائج</h2>
+<ol>
+<li><b>الطلاب يقعون في فخ الروابط الاحتيالية:</b> 61.9% سيضغطون على رابط رسالة البنك المزيفة، و23.8% سيُدخلون بياناتهم فعلاً، ولم يتحقق من البنك عبر رقمه الرسمي سوى 14.3%.</li>
+<li><b>ثقة زائدة لا يسندها سلوك:</b> 76.2% واثقون من قدرتهم على اكتشاف الاحتيال، لكن 62.5% منهم ضغطوا على الرابط، و76.9% ممن قالوا إنهم يتحققون من الروابط ضغطوا عليه. ولا علاقة بين الثقة والسلوك الفعلي (0.03).</li>
+<li><b>الوعي العملي متوسط إلى ضعيف:</b> متوسط درجة الوعي العملي 1.67 من 3، ولم يتصرف بأمان في المواقف الثلاثة سوى 23.8%.</li>
+<li><b>سلوكيات كلمات المرور ضعيفة:</b> 47.6% يكررون كلمة المرور، و61.9% لا يغيّرونها دورياً، و33.3% لا يفعّلون التحقق بخطوتين، والسبب الأول صعوبة تذكّر كلمات مرور كثيرة (38.1%).</li>
+<li><b>معرفة نظرية سطحية:</b> 71.4% لا يعرفون معنى «الهندسة الاجتماعية» بدقة، ويعرف الطالب في المتوسط علامة احتيال واحدة فقط من 6.</li>
+<li><b>التدريب المنظّم يصنع الفرق:</b> من تلقّوا تدريباً رسمياً حصلوا على ضعف درجة الوعي العملي تقريباً (1.93 مقابل 1.00) مقارنةً بالمتعلمين ذاتياً.</li>
+<li><b>الخطر واقعي:</b> 71.4% تعرّضوا هم أو معارفهم لمحاولة احتيال أو اختراق، و28.6% سيتركون الحساب المخترق بدل استعادته.</li>
+</ol>
+
+<h2>ثاني عشر: التوصيات</h2>
+<ol>
+<li><b>تدريب عملي بالمحاكاة:</b> تنفيذ حملات «تصيّد احتيالي تجريبية» آمنة داخل الجامعة، ترسل رسائل مزيفة للطلاب ثم تشرح لمن ضغط على الرابط الخطأ الذي وقع فيه، لأن المشكلة في السلوك لا في المعرفة.</li>
+<li><b>مقرر أو ورشة إلزامية قصيرة في الأمن السيبراني</b> لجميع الطلاب من كل التخصصات، تركّز على المواقف اليومية: الروابط، ورموز التحقق، وكلمات المرور، والتصرف عند الاختراق.</li>
+<li><b>نشر قاعدة «رمز التحقق لا يُعطى لأحد أبداً»</b> وقاعدة «لا تضغط على الرابط، بل اذهب إلى الموقع أو التطبيق الرسمي بنفسك» عبر حملات توعية قصيرة ومتكررة.</li>
+<li><b>التشجيع على برامج إدارة كلمات المرور</b> والتحقق بخطوتين، مع شرح عملي لطريقة تفعيلهما، لأن صعوبة التذكّر هي السبب الأول لتكرار كلمات المرور.</li>
+<li><b>تعريف الطلاب بالخطوات الصحيحة عند الاختراق</b>: استعادة الحساب، وتغيير كلمة المرور، وتسجيل الخروج من الأجهزة، وإبلاغ المنصة والمعارف، بدل ترك الحساب للمخترق.</li>
+<li><b>قياس الوعي بالسلوك لا بالرأي</b>: يُنصح في أي برنامج توعية أن يُقاس أثره بمواقف عملية، لأن الدراسة أثبتت أن ما يقوله الطالب عن نفسه لا يعكس تصرفه الفعلي.</li>
+</ol>
+
+<h2>ثالث عشر: حدود الدراسة والملاحظات الختامية</h2>
+<div class="box"><ul>
+<li>بلغ حجم العينة 21 استجابة، وهو يحقق الحد الأدنى المطلوب (20)، لكنه يبقى محدوداً؛ لذلك تُعدّ النتائج مؤشرات أولية، وتُقرأ الفروق بين المجموعات الفرعية بحذر.</li>
+<li>85.7% من العينة من تخصصات الحاسوب، فلا تمثّل الطلاب من التخصصات الأخرى تمثيلاً كافياً. ومن المتوقع أن يكون وعي التخصصات الأخرى أقل، مما يعني أن النتائج الحقيقية على مستوى الجامعة قد تكون أضعف.</li>
+<li>جُمعت الاستجابات في يوم واحد، وغالباً عبر مجموعات طلابية متقاربة، مما قد يقلّل من تنوّع العينة.</li>
+<li>المواقف العملية افتراضية، وقد يتصرف الطالب في الواقع بشكل مختلف قليلاً عن إجابته. كما أن درجة الوعي العملي مبنية على ثلاثة مواقف فقط.</li>
+<li>يُقترح في دراسات لاحقة توسيع العينة لتشمل جميع التخصصات، وزيادة عدد المواقف العملية، وقياس أثر برنامج تدريبي بمقارنة الدرجات قبله وبعده.</li>
+</ul></div>
+</body></html>
